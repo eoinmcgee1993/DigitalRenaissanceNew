@@ -50,15 +50,51 @@ if (outDir && fs.existsSync(outDir)) {
   // How Vercel resolves a path with cleanUrls: the file itself, name.html, or name/index.html.
   const served = (p) => [p, `${p}.html`, path.join(p, 'index.html')].some((c) => fs.existsSync(c) && fs.statSync(c).isFile());
 
+  // The page a same-site href points at, or null for external and data links.
+  const resolvePage = (file, ref) => {
+    let clean;
+    try {
+      clean = decodeURIComponent(ref.split(/[?#]/)[0]);
+    } catch {
+      fail(`${path.relative(root, file)}: link "${ref}" is not a valid URL`);
+      return null;
+    }
+    if (!clean) return file;
+    const target = clean.startsWith('/') ? path.join(outDir, clean) : path.join(path.dirname(file), clean);
+    return [target, `${target}.html`, path.join(target, 'index.html')].find((c) => fs.existsSync(c) && fs.statSync(c).isFile()) || false;
+  };
+  const ids = new Map();
+  const idsOf = (f) => {
+    if (!ids.has(f)) ids.set(f, new Set([...fs.readFileSync(f, 'utf8').matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])));
+    return ids.get(f);
+  };
+
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(root, file);
     for (const [, ref] of html.matchAll(/\b(?:href|src)="([^"]*)"/g)) {
-      if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref) || ref.includes('${')) continue;
-      const clean = decodeURIComponent(ref.split(/[?#]/)[0]);
-      if (!clean) continue;
-      const target = clean.startsWith('/') ? path.join(outDir, clean) : path.join(path.dirname(file), clean);
-      if (!served(target)) fail(`${path.relative(root, file)}: link "${ref}" does not resolve to a file in site/`);
+      if (!ref || ref === '#' || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(ref) || ref.includes('${')) continue;
+      const page = resolvePage(file, ref);
+      if (page === null) continue;
+      if (page === false) {
+        fail(`${rel}: link "${ref}" does not resolve to a file in site/`);
+        continue;
+      }
+      // A missing anchor fails silently in the browser: the click just goes nowhere.
+      const hash = ref.includes('#') ? ref.split('#')[1] : '';
+      if (hash && page.endsWith('.html') && !idsOf(page).has(hash)) fail(`${rel}: link "${ref}" points at #${hash}, which is not on that page`);
     }
+    // One stray apostrophe once stopped the home page script, which left most of
+    // the page invisible. Every inline script must at least parse.
+    for (const [, code] of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*\btype="(?!text\/javascript")[^"]*")[^>]*>([\s\S]*?)<\/script>/g)) {
+      try {
+        new Function(code);
+      } catch (err) {
+        fail(`${rel}: an inline script does not parse (${err.message})`);
+      }
+    }
+    const og = html.match(/property="og:image"\s+content="https?:\/\/[^/]+(\/[^"]*)"/);
+    if (og && resolvePage(file, og[1]) === false) fail(`${rel}: og:image ${og[1]} is not in site/`);
   }
 } else {
   fail('Output directory site/ does not exist.');
