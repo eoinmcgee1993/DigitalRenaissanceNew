@@ -93,5 +93,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/dispatch-ledger.json
-          git commit -m "Record Buffer dispatch results"
-          git push origin HEAD:main
+          git commit -m "Record dispatch results"
+          # Someone may have pushed to main while this job ran. A rejected push
+          # would lose the record of what was sent and the next run would send
+          # it all again, so rebase onto main and retry rather than give up.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not record dispatch results on main; resolve before the next run or posts will be resent."
+          exit 1

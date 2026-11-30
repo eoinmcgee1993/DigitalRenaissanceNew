@@ -59,13 +59,19 @@ function escapeHtml(s) {
 
 // Plain text to email HTML: blank lines split paragraphs, single newlines become
 // <br>, bare URLs become links. Escaped first, so nothing in a post is markup.
+// Sentence punctuation after a URL ("see https://x.com/blog.") stays out of the
+// link; otherwise the email links to a page that does not exist.
 function toHtml(text) {
   return text
     .trim()
     .split(/\n\s*\n/)
     .map((para) => {
       const html = escapeHtml(para.trim())
-        .replace(/https?:\/\/[^\s<]+/g, (url) => `<a href="${url}">${url}</a>`)
+        .replace(/https?:\/\/[^\s<]+/g, (match) => {
+          const tail = match.match(/(?:[.,;:!?)\]]|&quot;)+$/);
+          const url = tail ? match.slice(0, -tail[0].length) : match;
+          return `<a href="${url}">${url}</a>${tail ? tail[0] : ''}`;
+        })
         .replace(/\n/g, '<br>');
       return `<p>${html}</p>`;
     })
@@ -93,40 +99,70 @@ function posts() {
   }
   const tiers = JSON.parse(fs.readFileSync(funnelPath, 'utf8')).tiers;
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  const save = () => fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
   const files = fs.existsSync(queueDir)
     ? fs.readdirSync(queueDir).filter((f) => f.endsWith('.md') && f !== 'README.md').sort()
     : [];
-  const pending = files.filter((f) => !(ledger[f] && ledger[f][LEDGER_KEY]));
-  if (pending.length === 0) return console.log('[GUMROAD] No posts pending.');
 
+  // Sending is two steps, each recorded before the next: create a draft, then
+  // send it. An email that reached the audience is therefore always in the
+  // ledger, and a send that failed is retried without creating another draft.
+  // Only drafts created to be sent (intent "send") are sent later: a draft made
+  // in draft mode is the owner's to send from Gumroad, and sending it here
+  // after they had would email the audience twice.
   let failures = 0;
-  for (const file of pending) {
-    const { meta, body } = parsePost(fs.readFileSync(path.join(queueDir, file), 'utf8'));
-    // An email needs a subject; a social post does not. A post with no title is
-    // social-only, so it is skipped, not failed, and no subject is invented.
-    if (!meta.title || !body) {
-      console.log(`[GUMROAD] ${file}: no title, so not emailed (social only).`);
-      continue;
-    }
-    const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gumroad-')), 'email.html');
-    fs.writeFileSync(tmp, toHtml(`${body}\n\n${tiers.map((t) => t.text.trim()).join('\n')}`));
-    const args = ['emails', 'create', '--subject', meta.title, '--body', tmp, '--audience', audience];
-    if (mode === 'queue') args.push('--send', '--yes');
-    try {
-      const res = gumroad(args, { write: true });
-      if (dryRun) {
-        console.log(`[GUMROAD] ${file}: would create email "${meta.title}" (${mode}, ${audience}).`);
+  for (const file of files) {
+    const entry = ledger[file] && ledger[file][LEDGER_KEY];
+    if (entry && !(entry.state === 'draft' && entry.intent === 'send' && mode === 'queue')) continue;
+
+    let id = entry && entry.emailId;
+    if (!entry) {
+      const { meta, body } = parsePost(fs.readFileSync(path.join(queueDir, file), 'utf8'));
+      // An email needs a subject; a social post does not. A post with no title is
+      // social-only, so it is skipped, not failed, and no subject is invented.
+      if (!meta.title || !body) {
+        console.log(`[GUMROAD] ${file}: no title, so not emailed (social only).`);
         continue;
       }
-      const id = res.email && res.email.id;
-      if (!id) throw new Error('no email id in the CLI response');
-      ledger[file] = ledger[file] || {};
-      ledger[file][LEDGER_KEY] = { emailId: id, mode, audience, at: new Date().toISOString() };
-      fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
-      console.log(`[GUMROAD] ${file}: email ${mode === 'queue' ? 'sent' : 'drafted'} (${id}).`);
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gumroad-'));
+      try {
+        const tmp = path.join(dir, 'email.html');
+        fs.writeFileSync(tmp, toHtml(`${body}\n\n${tiers.map((t) => t.text.trim()).join('\n')}`));
+        const res = gumroad(['emails', 'create', '--subject', meta.title, '--body', tmp, '--audience', audience], { write: true });
+        if (dryRun) {
+          console.log(`[GUMROAD] ${file}: would create email "${meta.title}" (${audience})${mode === 'queue' ? ' and send it' : ''}.`);
+          continue;
+        }
+        id = res.email && res.email.id;
+        ledger[file] = ledger[file] || {};
+        // Recorded even without an id: the CLI exited 0, so a draft exists, and
+        // a second create would make a duplicate.
+        ledger[file][LEDGER_KEY] = { emailId: id || null, state: 'draft', intent: mode === 'queue' ? 'send' : 'review', audience, at: new Date().toISOString() };
+        save();
+        if (!id) {
+          console.log(`::warning::${file}: Gumroad created the email but returned no id; check its drafts and send it there.`);
+          continue;
+        }
+        console.log(`[GUMROAD] ${file}: email drafted (${id}).`);
+      } catch (err) {
+        failures++;
+        console.error(`[GUMROAD] ${file}: ${err.message}`);
+        continue;
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    }
+
+    if (mode !== 'queue' || !id) continue;
+    try {
+      gumroad(['emails', 'send', id, '--yes'], { write: true });
+      if (dryRun) continue;
+      ledger[file][LEDGER_KEY] = { ...ledger[file][LEDGER_KEY], state: 'sent', sentAt: new Date().toISOString() };
+      save();
+      console.log(`[GUMROAD] ${file}: email sent (${id}).`);
     } catch (err) {
       failures++;
-      console.error(`[GUMROAD] ${file}: ${err.message}`);
+      console.error(`[GUMROAD] ${file}: draft ${id} not sent, retried next run: ${err.message}`);
     }
   }
   if (failures) process.exitCode = 1;

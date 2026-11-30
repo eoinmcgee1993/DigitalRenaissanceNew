@@ -116,9 +116,11 @@ async function main() {
   let failures = 0;
   for (const file of pending) {
     const { body } = parsePost(fs.readFileSync(path.join(queueDir, file), 'utf8'));
+    // Pre-flight blocks an empty post at PR time. One that reaches main anyway is
+    // skipped without failing: it would never be ledgered, so failing it would
+    // turn every later run red and hide real send failures.
     if (!body) {
-      console.error(`[DISPATCH] ${file}: empty post body, skipped.`);
-      failures++;
+      console.log(`::warning::${file}: empty post body, skipped.`);
       continue;
     }
     const text = withCtas(body, tiers);

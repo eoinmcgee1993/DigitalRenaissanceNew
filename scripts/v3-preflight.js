@@ -123,6 +123,13 @@ try {
 } catch (err) {
   fail(`content/products.json is missing or invalid: ${err.message}`);
 }
+const queueDir = path.join(root, 'content', 'queue');
+if (fs.existsSync(queueDir)) {
+  for (const f of fs.readdirSync(queueDir).filter((n) => n.endsWith('.md') && n !== 'README.md')) {
+    const body = fs.readFileSync(path.join(queueDir, f), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').trim();
+    if (!body) fail(`content/queue/${f}: the post has no body`);
+  }
+}
 const ledgerPath = path.join(root, 'content', 'dispatch-ledger.json');
 try {
   JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));

@@ -34,6 +34,26 @@ jobs:
       SLUG: claude-operator-blueprint
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      # Gate 1 needs a green deploy.yml run for the exact commit checked out. The
+      # dispatch job's ledger commits are pushed with GITHUB_TOKEN, which starts
+      # no workflows, so main's tip may have none. A ledger-only commit changes no
+      # code, so gate the newest commit that changed anything else.
+      - name: Skip ledger-only commits
+        run: |
+          # First parent only, compared with its parent: a merge commit then shows
+          # what it brought into main, and the walk never leaves main's history.
+          for sha in $(git rev-list --first-parent HEAD); do
+            if ! git rev-parse --quiet --verify "$sha^" >/dev/null || git diff --name-only "$sha^" "$sha" | grep -qv '^content/dispatch-ledger.json$'; then
+              git checkout --quiet "$sha"
+              echo "Gating $sha"
+              exit 0
+            fi
+          done
+          echo "::error::No commit in the last 50 changed anything but the ledger."
+          exit 1
 
       - name: Install jq
         run: sudo apt-get update && sudo apt-get install --yes jq

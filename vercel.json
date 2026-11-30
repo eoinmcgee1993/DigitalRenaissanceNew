@@ -4,5 +4,6 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- site vercel.json"
 }
