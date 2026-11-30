@@ -171,6 +171,7 @@ function posts() {
 function matchesSlug(p, slug) {
   return (
     p.custom_permalink === slug ||
+    p.permalink === slug ||
     p.short_url === slug ||
     String(p.short_url || '').endsWith(`/l/${slug}`) ||
     String(p.url || '').endsWith(`/l/${slug}`)

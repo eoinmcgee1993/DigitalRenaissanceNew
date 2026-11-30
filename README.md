@@ -57,4 +57,7 @@ connector serves, pinned in the workflows.
 - **$47 Blueprint:** run *Publish the Claude Operator Blueprint*
   (`.github/workflows/publish-blueprint.yml`) by hand and type `publish`. It
   runs the four gates with `PRE_PUBLISH=1`, publishes, runs all four gates, and
-  unpublishes again if they fail.
+  unpublishes again if they fail. As of 30 Nov 2026 there is no product at
+  `/l/claude-operator-blueprint`: the live course is *The Claude Operator*, $27
+  at `/l/claude-operator`. Until a $47 product exists at the slug the gates
+  expect, this workflow stops at gate 3 and changes nothing.
