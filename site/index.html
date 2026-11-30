@@ -172,7 +172,7 @@ footer{border-top:1px solid var(--line);padding:45px 0}
  .map-card{min-height:235px;padding:25px}.steps .step{min-height:230px;padding:28px}.products .product{min-height:270px}
  form{grid-template-columns:1fr;padding:20px}.field.full{grid-column:auto}.form-note{grid-column:auto}.audit-grid{gap:22px}.footer-inner{flex-direction:column;align-items:flex-start}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 </style>
 </head>
@@ -195,8 +195,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 <header class="nav" id="nav">
  <div class="container nav-inner">
   <a class="logo" href="#"><span class="logo-mark">D</span> DIGITAL RENAISSANCE</a>
-  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
-  <div class="nav-links">
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  <div class="nav-links" id="nav-links">
    <a href="#systems">Systems</a><a href="#services">Services</a><a href="#products">Products</a><a href="#audit">Audit</a><a href="#audit" class="nav-cta">Work With Me</a>
   </div>
  </div>
@@ -283,10 +283,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
    <div class="audit-point"><b>Priority moves</b><span>Get the two or three changes I'd make before touching anything else.</span></div>
   </div>
   <form onsubmit="handleSubmit(event)" action="https://formspree.io/f/mwvrvqba" method="POST">
-   <div class="field"><label>Name</label><input aria-label="Your name" name="name" placeholder="Your name" required></div>
-   <div class="field"><label>Email</label><input aria-label="Email address" type="email" name="email" placeholder="you@example.com" required></div>
-   <div class="field full"><label>Website</label><input aria-label="Website address" type="url" name="website" placeholder="https://yourwebsite.com" required></div>
-   <div class="field full"><label>Biggest problem</label><textarea aria-label="What feels broken right now" name="challenge" placeholder="What feels broken, slow, confusing or expensive right now?" required></textarea></div>
+   <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your name" required></div>
+   <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" placeholder="you@example.com" required></div>
+   <div class="field full"><label for="f-website">Website</label><input id="f-website" type="url" name="website" placeholder="https://yourwebsite.com" required></div>
+   <div class="field full"><label for="f-challenge">Biggest problem</label><textarea id="f-challenge" name="challenge" placeholder="What feels broken, slow, confusing or expensive right now?" required></textarea></div>
    <button class="btn btn-primary" type="submit">Find My Biggest Leak ↗</button>
    <div class="form-note">No pitch. No spam. Direct, useful feedback.</div>
   </form>
@@ -302,8 +302,6 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 </footer>
 
 <script>
-// Sections fade in only when this script runs; without it they stay visible (see .js .reveal).
-document.documentElement.classList.add('js');
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');
 menu?.addEventListener('click',()=>menu.setAttribute('aria-expanded',nav.classList.toggle('mobile-open')));
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('mobile-open');menu?.setAttribute('aria-expanded','false')}));
@@ -311,6 +309,8 @@ document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',
 const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+// Sections are hidden (.js .reveal) only from here, once the observer that reveals them is running.
+document.documentElement.classList.add('js');
 
 const svg=document.getElementById('network'), nodes=document.getElementById('nodes'), packets=document.getElementById('packets');
 const pts=[{x:100,y:180},{x:360,y:120},{x:620,y:210},{x:900,y:130},{x:1190,y:230},{x:1480,y:120},{x:70,y:520},{x:310,y:390},{x:560,y:470},{x:820,y:360},{x:1090,y:490},{x:1450,y:400},{x:160,y:850},{x:420,y:720},{x:700,y:810},{x:980,y:680},{x:1260,y:790},{x:1510,y:660}];

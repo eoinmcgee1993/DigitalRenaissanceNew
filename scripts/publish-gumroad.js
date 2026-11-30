@@ -68,9 +68,18 @@ function toHtml(text) {
     .map((para) => {
       const html = escapeHtml(para.trim())
         .replace(/https?:\/\/[^\s<]+/g, (match) => {
-          const tail = match.match(/(?:[.,;:!?)\]]|&quot;)+$/);
-          const url = tail ? match.slice(0, -tail[0].length) : match;
-          return `<a href="${url}">${url}</a>${tail ? tail[0] : ''}`;
+          let url = match;
+          let tail = '';
+          // Peel trailing punctuation and escaped quote marks off one at a time.
+          // A ")" stays when it closes a "(" inside the URL (Wikipedia-style links).
+          for (;;) {
+            const m = url.match(/(?:[.,;:!?\]]|&quot;|&gt;|\))$/);
+            if (!m) break;
+            if (m[0] === ')' && (url.match(/\(/g) || []).length >= (url.match(/\)/g) || []).length) break;
+            tail = m[0] + tail;
+            url = url.slice(0, -m[0].length);
+          }
+          return `<a href="${url}">${url}</a>${tail}`;
         })
         .replace(/\n/g, '<br>');
       return `<p>${html}</p>`;
@@ -113,9 +122,33 @@ function posts() {
   let failures = 0;
   for (const file of files) {
     const entry = ledger[file] && ledger[file][LEDGER_KEY];
+    if (entry && entry.state === 'draft' && !entry.emailId) {
+      // Repeated every run, so a draft Gumroad never gave an id for is not forgotten.
+      console.log(`::warning::${file}: a Gumroad draft was created without an id on ${entry.at}; send or delete it in Gumroad, then mark it sent in the ledger.`);
+      continue;
+    }
     if (entry && !(entry.state === 'draft' && entry.intent === 'send' && mode === 'queue')) continue;
 
     let id = entry && entry.emailId;
+    if (entry) {
+      // A draft left by an earlier run may have gone out after all: a send that
+      // timed out after Gumroad accepted it, or one sent by hand in Gumroad.
+      // Ask before sending it again.
+      try {
+        const state = (gumroad(['emails', 'view', id]).email || {}).state;
+        if (state === 'published' || state === 'scheduled') {
+          ledger[file][LEDGER_KEY] = { ...entry, state: 'sent', sentAt: new Date().toISOString(), note: `found ${state} in Gumroad` };
+          save();
+          console.log(`[GUMROAD] ${file}: draft ${id} is already ${state} in Gumroad; recorded, not sent again.`);
+          continue;
+        }
+        if (state !== 'draft') throw new Error(`unexpected state "${state}"`);
+      } catch (err) {
+        failures++;
+        console.error(`[GUMROAD] ${file}: could not confirm draft ${id} is unsent, so it was not sent: ${err.message}`);
+        continue;
+      }
+    }
     if (!entry) {
       const { meta, body } = parsePost(fs.readFileSync(path.join(queueDir, file), 'utf8'));
       // An email needs a subject; a social post does not. A post with no title is
