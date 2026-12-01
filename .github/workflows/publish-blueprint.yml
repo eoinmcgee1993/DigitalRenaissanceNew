@@ -86,6 +86,8 @@ jobs:
             echo "Already published; nothing to change."
             echo "published_now=false" >> "$GITHUB_OUTPUT"
           else
+            # Recorded first, so a cancel during the call still triggers the rollback.
+            echo "publishing=true" >> "$GITHUB_OUTPUT"
             gumroad products publish "$id" --json --no-input --quiet >/dev/null
             echo "Published $SLUG."
             echo "published_now=true" >> "$GITHUB_OUTPUT"
@@ -103,7 +105,7 @@ jobs:
           ./scripts/verify-launch-hardened.sh
 
       - name: Roll back a failed launch
-        if: (failure() || cancelled()) && steps.publish.outputs.published_now == 'true'
+        if: (failure() || cancelled()) && (steps.publish.outputs.published_now == 'true' || steps.publish.outputs.publishing == 'true')
         run: |
           gumroad products unpublish "${{ steps.publish.outputs.id }}" --json --no-input --quiet --yes >/dev/null
           echo "::error::The four-gate check failed after publishing, so $SLUG has been unpublished again."

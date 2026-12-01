@@ -62,6 +62,14 @@ function withCtas(body, tiers) {
 // body) may have come after Buffer created it.
 class Refused extends Error {}
 
+// Written to a temp file and renamed into place, so a run killed mid-write
+// leaves the previous ledger rather than half a JSON file.
+function saveLedger(ledger) {
+  const tmp = `${ledgerPath}.tmp`;
+  fs.writeFileSync(tmp, `${JSON.stringify(ledger, null, 2)}\n`);
+  fs.renameSync(tmp, ledgerPath);
+}
+
 async function createPost(apiKey, input) {
   const query = `mutation CreatePost($input: CreatePostInput!) {
     createPost(input: $input) {
@@ -155,7 +163,7 @@ async function main() {
       // trace and the next run does not post it again.
       ledger[file] = ledger[file] || {};
       ledger[file][channelId] = { state: 'pending', mode, at: new Date().toISOString() };
-      fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
+      saveLedger(ledger);
       try {
         const postId = await createPost(apiKey, {
           text,
@@ -166,14 +174,14 @@ async function main() {
         });
         ledger[file] = ledger[file] || {};
         ledger[file][channelId] = { postId, mode, at: new Date().toISOString() };
-        fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
+        saveLedger(ledger);
         console.log(`[DISPATCH] ${file} -> ${channelId}: ${mode === 'draft' ? 'draft' : 'queued'} (${postId})`);
       } catch (err) {
         failures++;
         if (err instanceof Refused) {
           delete ledger[file][channelId];
           if (Object.keys(ledger[file]).length === 0) delete ledger[file];
-          fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
+          saveLedger(ledger);
         }
         console.error(`[DISPATCH] ${file} -> ${channelId}: ${err.message}${err instanceof Refused ? '' : ' Recorded as pending; check Buffer before it is sent again.'}`);
         if (/rate limit/i.test(err.message)) {
