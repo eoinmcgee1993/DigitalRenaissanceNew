@@ -108,7 +108,11 @@ function posts() {
   }
   const tiers = JSON.parse(fs.readFileSync(funnelPath, 'utf8')).tiers;
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
-  const save = () => fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
+  // Temp file and rename: a kill mid-write keeps the previous ledger intact.
+  const save = () => {
+    fs.writeFileSync(`${ledgerPath}.tmp`, `${JSON.stringify(ledger, null, 2)}\n`);
+    fs.renameSync(`${ledgerPath}.tmp`, ledgerPath);
+  };
   const files = fs.existsSync(queueDir)
     ? fs.readdirSync(queueDir).filter((f) => f.endsWith('.md') && f !== 'README.md').sort()
     : [];
