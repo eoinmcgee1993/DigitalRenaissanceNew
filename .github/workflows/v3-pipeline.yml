@@ -58,6 +58,7 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v4
+        id: checkout
         with:
           ref: main
       - uses: actions/setup-node@v4
@@ -94,40 +95,14 @@ jobs:
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
         run: node scripts/publish-gumroad.js products
       # Runs even when some sends failed, so the ones that succeeded are recorded
-      # and not sent again.
+      # and not sent again. scripts/record-ledger.sh explains how it cannot lose one.
       - name: Record what was sent
         id: record
-        if: always()
+        if: always() && steps.checkout.outcome == 'success'
         run: |
-          if git diff --quiet -- content/dispatch-ledger.json; then
-            echo "Ledger unchanged."
-            exit 0
-          fi
-          cp content/dispatch-ledger.json "$RUNNER_TEMP/ours.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Someone may have pushed to main while this job ran. Rather than rebase
-          # (a conflict on the ledger would leave git mid-rebase and every retry
-          # failing), start each attempt from main as it is now and deep-merge this
-          # run's entries over its ledger: same file and channel, this run wins.
-          # The two only ever add entries, so the merge cannot lose a send.
-          for attempt in 1 2 3 4 5; do
-            git fetch --quiet origin main
-            git reset --quiet --hard origin/main
-            jq -s '.[0] * .[1]' content/dispatch-ledger.json "$RUNNER_TEMP/ours.json" > "$RUNNER_TEMP/merged.json"
-            cp "$RUNNER_TEMP/merged.json" content/dispatch-ledger.json
-            if git diff --quiet -- content/dispatch-ledger.json; then
-              echo "Main already holds this run's entries."
-              exit 0
-            fi
-            git add content/dispatch-ledger.json
-            git commit --quiet -m "Record dispatch results"
-            git push --quiet origin HEAD:main && exit 0
-            sleep $((attempt * 5))
-          done
-          cp "$RUNNER_TEMP/ours.json" "$RUNNER_TEMP/unrecorded-ledger.json"
-          echo "::error::Could not record dispatch results on main. The ledger is saved as the unrecorded-ledger artifact; dispatch stays stopped until it is merged into content/dispatch-ledger.json and the artifact deleted."
-          exit 1
+          bash scripts/record-ledger.sh "$RUNNER_TEMP"
       # Kept for 90 days. While it exists, the guard step at the top of this job
       # stops every run, because main's ledger is missing sends that happened.
       - name: Keep the unrecorded ledger

@@ -103,7 +103,7 @@ jobs:
           ./scripts/verify-launch-hardened.sh
 
       - name: Roll back a failed launch
-        if: failure() && steps.publish.outputs.published_now == 'true'
+        if: (failure() || cancelled()) && steps.publish.outputs.published_now == 'true'
         run: |
           gumroad products unpublish "${{ steps.publish.outputs.id }}" --json --no-input --quiet --yes >/dev/null
           echo "::error::The four-gate check failed after publishing, so $SLUG has been unpublished again."

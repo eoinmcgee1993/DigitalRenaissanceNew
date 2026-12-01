@@ -52,9 +52,14 @@ function setup(posts) {
       return err.status;
     }
   };
+  const output = (env = {}) =>
+    execFileSync(process.execPath, [path.join(dir, 'scripts', 'publish-gumroad.js'), 'posts'], {
+      env: { PATH: process.env.PATH, GUMROAD_BIN: cli, FAKE_LOG: log, GUMROAD_ACCESS_TOKEN: 'x', ...env },
+      encoding: 'utf8',
+    });
   const calls = () => fs.readFileSync(log, 'utf8').split('\n').filter(Boolean);
   const ledger = () => JSON.parse(fs.readFileSync(path.join(dir, 'content', 'dispatch-ledger.json'), 'utf8'));
-  return { run, calls, ledger, dir };
+  return { run, output, calls, ledger, dir };
 }
 
 const POST = { '001.md': '---\ntitle: Hello\n---\nA post.\n' };
@@ -116,4 +121,24 @@ test('a post without a title is skipped without failing the run', () => {
   const t = setup({ '002.md': 'Social only.\n' });
   assert.equal(t.run({ DISPATCH_MODE: 'queue' }), 0);
   assert.deepEqual(t.calls(), []);
+});
+
+test('a dry run that finds a retried draft already sent leaves the ledger untouched', () => {
+  const t = setup(POST);
+  t.run({ DISPATCH_MODE: 'queue', FAIL_SEND: '1' });
+  const before = JSON.stringify(t.ledger());
+  assert.equal(t.run({ DISPATCH_MODE: 'queue', VIEW_STATE: 'published' }, ['--dry-run']), 0);
+  assert.equal(JSON.stringify(t.ledger()), before);
+});
+
+test('a draft-mode draft with no id is left to the owner without a warning every run', () => {
+  const t = setup(POST);
+  t.run({ NO_ID: '1' });
+  assert.doesNotMatch(t.output(), /without an id/);
+});
+
+test('a queue-mode draft with no id keeps warning until someone resolves it', () => {
+  const t = setup(POST);
+  t.run({ DISPATCH_MODE: 'queue', NO_ID: '1' });
+  assert.match(t.output({ DISPATCH_MODE: 'queue' }), /without an id/);
 });

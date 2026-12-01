@@ -9,6 +9,6 @@
     "preflight": "node scripts/v3-preflight.js",
     "dispatch": "node scripts/dispatch-buffer.js",
     "deploy:prebuilt": "vercel build --prod && vercel deploy --prebuilt --prod",
-    "test": "node --test scripts/publish-gumroad.test.js"
+    "test": "node --test scripts/publish-gumroad.test.js scripts/dispatch-buffer.test.js scripts/record-ledger.test.js"
   }
 }

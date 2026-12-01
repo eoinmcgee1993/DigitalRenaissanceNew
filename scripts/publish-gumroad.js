@@ -123,6 +123,8 @@ function posts() {
   for (const file of files) {
     const entry = ledger[file] && ledger[file][LEDGER_KEY];
     if (entry && entry.state === 'draft' && !entry.emailId) {
+      // A draft made for review is the owner's to send from Gumroad: no warning.
+      if (entry.intent !== 'send') continue;
       // Repeated every run, so a draft Gumroad never gave an id for is not forgotten.
       console.log(`::warning::${file}: a Gumroad draft was created without an id on ${entry.at}; send or delete it in Gumroad, then mark it sent in the ledger.`);
       continue;
@@ -137,6 +139,10 @@ function posts() {
       try {
         const state = (gumroad(['emails', 'view', id]).email || {}).state;
         if (state === 'published' || state === 'scheduled') {
+          if (dryRun) {
+            console.log(`[GUMROAD] ${file}: draft ${id} is already ${state}; would record it as sent.`);
+            continue;
+          }
           ledger[file][LEDGER_KEY] = { ...entry, state: 'sent', sentAt: new Date().toISOString(), note: `found ${state} in Gumroad` };
           save();
           console.log(`[GUMROAD] ${file}: draft ${id} is already ${state} in Gumroad; recorded, not sent again.`);

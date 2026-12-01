@@ -57,6 +57,11 @@ function withCtas(body, tiers) {
   return `${body}\n\n${tiers.map((t) => t.text.trim()).join('\n')}`;
 }
 
+// An answer from Buffer saying no: the post was not created, so it is safe to
+// send again later. Anything else (a dropped connection, a 5xx, an unreadable
+// body) may have come after Buffer created it.
+class Refused extends Error {}
+
 async function createPost(apiKey, input) {
   const query = `mutation CreatePost($input: CreatePostInput!) {
     createPost(input: $input) {
@@ -71,15 +76,19 @@ async function createPost(apiKey, input) {
     body: JSON.stringify({ query, variables: { input } }),
   });
   if (res.status === 429) {
-    throw new Error(`Buffer rate limit hit; retry after ${res.headers.get('retry-after') || '?'}s. The next run picks up where this stopped.`);
+    throw new Refused(`Buffer rate limit hit; retry after ${res.headers.get('retry-after') || '?'}s. The next run picks up where this stopped.`);
   }
   // The body is not logged: on an auth failure it can echo request details.
-  if (!res.ok) throw new Error(`Buffer returned HTTP ${res.status}.`);
+  if (!res.ok) {
+    const Kind = res.status >= 400 && res.status < 500 ? Refused : Error;
+    throw new Kind(`Buffer returned HTTP ${res.status}.`);
+  }
   const json = await res.json();
-  if (json.errors && json.errors.length) throw new Error(`Buffer GraphQL error: ${json.errors.map((e) => e.message).join('; ')}`);
+  if (json.errors && json.errors.length) throw new Refused(`Buffer GraphQL error: ${json.errors.map((e) => e.message).join('; ')}`);
   const result = json.data && json.data.createPost;
   if (result && result.post && result.post.id) return result.post.id;
-  throw new Error(`Buffer refused the post: ${(result && result.message) || 'unexpected response shape'}`);
+  if (result && result.message) throw new Refused(`Buffer refused the post: ${result.message}`);
+  throw new Error('Buffer answered in an unexpected shape; the post may have been created.');
 }
 
 async function main() {
@@ -101,7 +110,9 @@ async function main() {
     return;
   }
 
-  const pending = files.filter((f) => channels.length === 0 || channels.some((c) => !(ledger[f] && ledger[f][c])));
+  const pending = files.filter(
+    (f) => channels.length === 0 || channels.some((c) => !(ledger[f] && ledger[f][c]) || ledger[f][c].state === 'pending'),
+  );
   if (pending.length === 0) {
     console.log('[DISPATCH] Nothing pending.');
     return;
@@ -125,7 +136,19 @@ async function main() {
     }
     const text = withCtas(body, tiers);
     for (const channelId of channels) {
-      if (ledger[file] && ledger[file][channelId]) continue;
+      const entry = ledger[file] && ledger[file][channelId];
+      if (entry && entry.state === 'pending') {
+        // A send whose outcome is unknown is never retried blindly: it may be live.
+        failures++;
+        console.log(`::warning::${file} -> ${channelId}: a send on ${entry.at} got no answer from Buffer. Check that channel in Buffer, then record its post id here or delete this entry to resend.`);
+        continue;
+      }
+      if (entry) continue;
+      // Recorded before the call, so a send whose response is lost still leaves a
+      // trace and the next run does not post it again.
+      ledger[file] = ledger[file] || {};
+      ledger[file][channelId] = { state: 'pending', mode, at: new Date().toISOString() };
+      fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
       try {
         const postId = await createPost(apiKey, {
           text,
@@ -140,7 +163,11 @@ async function main() {
         console.log(`[DISPATCH] ${file} -> ${channelId}: ${mode === 'draft' ? 'draft' : 'queued'} (${postId})`);
       } catch (err) {
         failures++;
-        console.error(`[DISPATCH] ${file} -> ${channelId}: ${err.message}`);
+        if (err instanceof Refused) {
+          delete ledger[file][channelId];
+          fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
+        }
+        console.error(`[DISPATCH] ${file} -> ${channelId}: ${err.message}${err instanceof Refused ? '' : ' Recorded as pending; check Buffer before it is sent again.'}`);
         if (/rate limit/i.test(err.message)) {
           process.exitCode = 1;
           return;
