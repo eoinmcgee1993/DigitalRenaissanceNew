@@ -106,9 +106,11 @@ jobs:
       # Kept for 90 days. While it exists, the guard step at the top of this job
       # stops every run, because main's ledger is missing sends that happened.
       - name: Keep the unrecorded ledger
-        if: failure() && steps.record.outcome == 'failure'
+        # always(): a cancelled run is exactly when pending sends need keeping.
+        if: always() && steps.record.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: unrecorded-ledger
           path: ${{ runner.temp }}/unrecorded-ledger.json
           retention-days: 90
+          if-no-files-found: error

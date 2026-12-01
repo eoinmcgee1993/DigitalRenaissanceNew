@@ -79,15 +79,22 @@ async function createPost(apiKey, input) {
     throw new Refused(`Buffer rate limit hit; retry after ${res.headers.get('retry-after') || '?'}s. The next run picks up where this stopped.`);
   }
   // The body is not logged: on an auth failure it can echo request details.
+  // A 4xx means the request was turned away, except 408: a timeout may come
+  // after the post was made.
   if (!res.ok) {
-    const Kind = res.status >= 400 && res.status < 500 ? Refused : Error;
+    const Kind = res.status >= 400 && res.status < 500 && res.status !== 408 ? Refused : Error;
     throw new Kind(`Buffer returned HTTP ${res.status}.`);
   }
   const json = await res.json();
-  if (json.errors && json.errors.length) throw new Refused(`Buffer GraphQL error: ${json.errors.map((e) => e.message).join('; ')}`);
   const result = json.data && json.data.createPost;
+  // A post id means the post exists, whatever else came with it.
   if (result && result.post && result.post.id) return result.post.id;
   if (result && result.message) throw new Refused(`Buffer refused the post: ${result.message}`);
+  // Errors with no data at all were raised before the mutation ran. With data
+  // present (a null createPost), they may have come after it.
+  if (json.errors && json.errors.length && !('data' in json && json.data)) {
+    throw new Refused(`Buffer GraphQL error: ${json.errors.map((e) => e.message).join('; ')}`);
+  }
   throw new Error('Buffer answered in an unexpected shape; the post may have been created.');
 }
 
@@ -165,6 +172,7 @@ async function main() {
         failures++;
         if (err instanceof Refused) {
           delete ledger[file][channelId];
+          if (Object.keys(ledger[file]).length === 0) delete ledger[file];
           fs.writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
         }
         console.error(`[DISPATCH] ${file} -> ${channelId}: ${err.message}${err instanceof Refused ? '' : ' Recorded as pending; check Buffer before it is sent again.'}`);

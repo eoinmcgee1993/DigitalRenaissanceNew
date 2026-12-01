@@ -59,7 +59,13 @@ function setup(start) {
   };
   const mainLedger = () => JSON.parse(git(seed, 'show', 'origin/main:' + LEDGER).toString());
   const fetchMain = () => git(seed, 'fetch', '-q', 'origin');
-  return { job, out, run, pushToMain, mainLedger, fetchMain, origin };
+  // The next push to origin is rejected once, like losing a race to another push.
+  const rejectNextPush = () => {
+    const hook = path.join(origin, 'hooks', 'pre-receive');
+    const flag = path.join(dir, 'rejected-once');
+    fs.writeFileSync(hook, `#!/bin/sh\nif [ ! -f '${flag}' ]; then touch '${flag}'; echo 'rejected' >&2; exit 1; fi\nexit 0\n`, { mode: 0o755 });
+  };
+  return { job, out, run, pushToMain, mainLedger, fetchMain, origin, rejectNextPush };
 }
 
 test("records this run's new entries on main", () => {
@@ -99,5 +105,15 @@ test("leaves the unrecorded ledger behind when main's ledger is not valid JSON",
 test('does nothing when the run changed no entries', () => {
   const t = setup({ 'a.md': { c1: { postId: 'P1' } } });
   assert.equal(t.run(), 0);
+  assert.ok(!fs.existsSync(path.join(t.out, 'unrecorded-ledger.json')));
+});
+
+test('retries after a rejected push and records the entries', () => {
+  const t = setup({});
+  writeJson(path.join(t.job, LEDGER), { 'a.md': { c1: { postId: 'P1' } } });
+  t.rejectNextPush();
+  assert.equal(t.run(), 0);
+  t.fetchMain();
+  assert.deepEqual(t.mainLedger(), { 'a.md': { c1: { postId: 'P1' } } });
   assert.ok(!fs.existsSync(path.join(t.out, 'unrecorded-ledger.json')));
 });

@@ -7,7 +7,8 @@
 # - Only entries this run added or changed are written, each over main's ledger
 #   as it is now. An edit made on main mid-run (a draft marked sent by hand, an
 #   entry deleted to force a resend) is therefore kept, not reverted by the
-#   run's stale copy.
+#   run's stale copy. When both changed the same file and channel, this run's
+#   entry wins whole: it records what Buffer or Gumroad actually did.
 # - Every attempt runs inside `if`, so a failing fetch, jq or commit (GitHub runs
 #   steps with bash -e) moves to the next attempt instead of ending the step.
 # - The run's ledger is written to <out>/unrecorded-ledger.json first and removed
@@ -26,8 +27,8 @@ fi
 
 base="$out/base-ledger.json"
 ours="$out/unrecorded-ledger.json"
-git show "HEAD:$ledger" > "$base"
 cp "$ledger" "$ours"
+git show "HEAD:$ledger" > "$base"
 
 attempt() {
   git fetch --quiet origin main &&
