@@ -7,71 +7,71 @@
 <meta name="description" content="Practical notes on building systems, AI agents, digital income and operating independently. From Eoin McGee, Founder of The Digital Renaissance.">
 <meta property="og:title" content="Notes — The Digital Renaissance">
 <meta property="og:url" content="https://digital-renaissance.tech/blog">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080808'/><text y='.9em' font-size='80' x='10' fill='%23C9A84C' font-family='serif' font-weight='700'>D</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2305080a'/><text y='.9em' font-size='80' x='10' fill='%2349e6ff' font-family='serif' font-weight='700'>D</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--black:#080808;--deep:#0E0E0E;--dark:#141414;--card:#181818;--gold:#C9A84C;--gold-l:#E8C76A;--gold-d:#7A6128;--white:#F0F0F0;--grey:#8c8c8c;--muted:rgba(240,240,240,.55);}
+:root{--black:#05080a;--deep:#071015;--dark:#09151b;--card:#0c1a21;--gold:#49e6ff;--gold-l:#8ef0ff;--gold-d:#19b9df;--white:#edf9fb;--grey:#8ba4aa;--muted:rgba(237,249,251,.62);}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--black);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden;}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;height:62px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,8,.96);border-bottom:1px solid rgba(201,168,76,.1);}
-.nav-logo{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:700;letter-spacing:5px;color:var(--gold);text-decoration:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;height:62px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,8,.96);border-bottom:1px solid rgba(73,230,255,.1);}
+.nav-logo{font-family:"Syne",sans-serif;font-size:18px;font-weight:700;letter-spacing:5px;color:var(--gold);text-decoration:none;}
 .nav-logo span{color:var(--white);font-weight:300;}
 .nav-links{display:flex;align-items:center;gap:28px;}
 .nav-links a{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .2s;}
 .nav-links a:hover,.nav-links a.active{color:var(--gold);}
 .nav-cta{padding:8px 20px!important;background:var(--gold);color:var(--black)!important;font-weight:700!important;}
 
-.page-header{padding:120px 80px 60px;border-bottom:1px solid rgba(201,168,76,.1);}
+.page-header{padding:120px 80px 60px;border-bottom:1px solid rgba(73,230,255,.1);}
 .page-eyebrow{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px;}
 .page-eyebrow::before{content:"";width:24px;height:1px;background:var(--gold);display:block;}
-.page-title{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,5vw,72px);font-weight:700;line-height:.95;letter-spacing:-2px;margin-bottom:16px;}
+.page-title{font-family:"Syne",sans-serif;font-size:clamp(40px,5vw,72px);font-weight:700;line-height:.95;letter-spacing:-2px;margin-bottom:16px;}
 .page-title em{font-style:italic;color:var(--gold-l);}
 .page-sub{font-size:15px;font-weight:300;line-height:1.85;color:var(--muted);max-width:560px;}
 .page-sub strong{color:var(--white);font-weight:500;}
 
-.divider{height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.2),transparent);margin:0 80px;}
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(73,230,255,.2),transparent);margin:0 80px;}
 
 .blog-layout{display:grid;grid-template-columns:2fr 1fr;gap:80px;padding:80px;}
 .posts{}
-.post{border-bottom:1px solid rgba(201,168,76,.1);padding-bottom:56px;margin-bottom:56px;}
+.post{border-bottom:1px solid rgba(73,230,255,.1);padding-bottom:56px;margin-bottom:56px;}
 .post:last-child{border-bottom:none;}
 .post-meta{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
 .post-date{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:2px;color:var(--grey);}
-.post-tag{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-d);border:1px solid rgba(201,168,76,.2);padding:3px 8px;}
-.post-title{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,2.8vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.5px;margin-bottom:14px;}
+.post-tag{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-d);border:1px solid rgba(73,230,255,.2);padding:3px 8px;}
+.post-title{font-family:"Syne",sans-serif;font-size:clamp(24px,2.8vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.5px;margin-bottom:14px;}
 .post-title a{color:var(--white);text-decoration:none;transition:color .2s;}
 .post-title a:hover{color:var(--gold-l);}
 .post-excerpt{font-size:14px;font-weight:300;line-height:1.85;color:var(--muted);margin-bottom:20px;}
 .post-excerpt strong{color:var(--white);font-weight:500;}
 .post-excerpt p{margin-bottom:14px;}
 .post-excerpt p:last-child{margin-bottom:0;}
-.post-read{display:inline-flex;align-items:center;gap:8px;font-family:"Space Mono",monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,168,76,.25);padding-bottom:3px;transition:all .2s;}
+.post-read{display:inline-flex;align-items:center;gap:8px;font-family:"Space Mono",monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(73,230,255,.25);padding-bottom:3px;transition:all .2s;}
 .post-read:hover{border-color:var(--gold);gap:12px;}
 
 /* SIDEBAR */
 .sidebar{}
 .sidebar-section{margin-bottom:48px;}
-.sidebar-label{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(201,168,76,.1);}
+.sidebar-label{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(73,230,255,.1);}
 .sidebar-links{display:flex;flex-direction:column;gap:10px;}
 .sidebar-link{font-size:13px;font-weight:300;color:var(--muted);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:8px;}
 .sidebar-link::before{content:"→";color:var(--gold-d);font-size:11px;}
 .sidebar-link:hover{color:var(--white);}
-.sidebar-cta{background:var(--dark);border:1px solid rgba(201,168,76,.12);padding:24px;}
-.sidebar-cta-title{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+.sidebar-cta{background:var(--dark);border:1px solid rgba(73,230,255,.12);padding:24px;}
+.sidebar-cta-title{font-family:"Syne",sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;}
 .sidebar-cta-text{font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:16px;}
 .sidebar-btn{display:block;text-align:center;font-family:"Space Mono",monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--black);background:var(--gold);padding:11px 16px;text-decoration:none;font-weight:700;transition:background .2s;}
 .sidebar-btn:hover{background:var(--gold-l);}
 
-footer{padding:48px 80px;border-top:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:space-between;}
-.f-logo{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:700;letter-spacing:5px;color:var(--gold);}
+footer{padding:48px 80px;border-top:1px solid rgba(73,230,255,.1);display:flex;align-items:center;justify-content:space-between;}
+.f-logo{font-family:"Syne",sans-serif;font-size:18px;font-weight:700;letter-spacing:5px;color:var(--gold);}
 .f-logo span{color:var(--white);font-weight:300;}
 .f-tagline{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:2px;color:var(--grey);margin-top:6px;}
 .f-nav{display:flex;gap:22px;}
 .f-nav a{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .2s;}
 .f-nav a:hover{color:var(--gold);}
-.f-copy{font-family:"Space Mono",monospace;font-size:8px;color:#444;}
+.f-copy{font-family:"Space Mono",monospace;font-size:8px;color:var(--grey);}
 
 @media(max-width:960px){
   nav{padding:0 24px;}
@@ -83,6 +83,7 @@ footer{padding:48px 80px;border-top:1px solid rgba(201,168,76,.1);display:flex;a
   footer{flex-direction:column;gap:20px;text-align:center;padding:36px 24px;}
   .f-nav{justify-content:center;}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -96,6 +97,7 @@ footer{padding:48px 80px;border-top:1px solid rgba(201,168,76,.1);display:flex;a
     <a href="/#audit" class="nav-cta">Free Audit</a>
   </div>
 </nav>
+<main id="main">
 
 <div class="page-header">
   <div class="page-eyebrow">Notes</div>
@@ -118,7 +120,7 @@ footer{padding:48px 80px;border-top:1px solid rgba(201,168,76,.1);display:flex;a
       <div class="post-excerpt">
         <p>Most people set up a Gumroad store, post about it once, and wonder why nothing sells. The store isn't the problem. The absence of a traffic system is.</p>
         <p>A working Gumroad passive income system has three parts: a product that solves a specific, searchable problem — not a general one. A Pinterest traffic engine that feeds the Gumroad link consistently with high-intent buyers. And a price point low enough to remove friction but high enough to signal value.</p>
-        <p><strong>The product tier that works best is the $7–$17 range.</strong> Low enough for an impulse buy. High enough to attract buyers, not browsers. The Starter Pack at $7 and Creator Kit at $17 are built on this exact logic — the goal isn't to maximise revenue per transaction, it's to build a buyer list.</p>
+        <p><strong>The product tier that works best is the $7–$17 range.</strong> Low enough for an impulse buy. High enough to attract buyers, not browsers. The $7 Starter Pack is built on this exact logic — the goal isn't to maximise revenue per transaction, it's to build a buyer list.</p>
         <p>For Pinterest, the mistake is posting product images. What works is posting outcome-based content: "how I built three income streams without a camera", "the AI workflow that replaced two hours of daily admin". Each pin links to a Carrd landing page, not directly to Gumroad. The landing page captures the email before the sale. That's the system.</p>
         <p>Set up 3–4 pins per day across five niche boards for 30 days. By day 60, organic Pinterest traffic starts compounding. By day 90, you have a passive sales engine that runs without daily input. The work is front-loaded — the return is perpetual.</p>
       </div>
@@ -190,9 +192,9 @@ footer{padding:48px 80px;border-top:1px solid rgba(201,168,76,.1);display:flex;a
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-cta">
-      <div class="sidebar-cta-title">Get a Free Business Audit</div>
-      <p class="sidebar-cta-text">Tell me what feels broken, slow or expensive and I’ll come back with the highest-impact fixes.</p>
-      <a href="/#audit" class="sidebar-btn">→ Claim the free audit</a>
+      <div class="sidebar-cta-title">The 10-Minute Problem Finder</div>
+      <p class="sidebar-cta-text">A free one-page worksheet for turning a recurring frustration into a testable micro-product idea.</p>
+      <a href="https://digitalrena1ssance.gumroad.com/l/yorwpz" target="_blank" rel="noopener" class="sidebar-btn">→ Get it free</a>
     </div>
 
     <div class="sidebar-section" style="margin-top:32px;">
@@ -209,10 +211,9 @@ footer{padding:48px 80px;border-top:1px solid rgba(201,168,76,.1);display:flex;a
     <div class="sidebar-section">
       <div class="sidebar-label">Products</div>
       <div class="sidebar-links">
-        <a href="/products" class="sidebar-link">Starter Pack — $7</a>
-        <a href="/products" class="sidebar-link">Creator Kit — $17</a>
-        <a href="/products" class="sidebar-link">Empire Kit</a>
-        <a href="/products" class="sidebar-link">AI Agent Guides</a>
+        <a href="https://digitalrena1ssance.gumroad.com/l/yorwpz" target="_blank" rel="noopener" class="sidebar-link">10-Minute Problem Finder — Free</a>
+        <a href="https://digitalrena1ssance.gumroad.com/l/starter-pack" target="_blank" rel="noopener" class="sidebar-link">Starter Pack — $7</a>
+        <a href="https://digitalrena1ssance.gumroad.com/l/claude-operator" target="_blank" rel="noopener" class="sidebar-link">The Claude Operator — $27</a>
       </div>
     </div>
 
@@ -227,6 +228,7 @@ footer{padding:48px 80px;border-top:1px solid rgba(201,168,76,.1);display:flex;a
   </aside>
 </div>
 
+</main>
 <footer>
   <div>
     <div class="f-logo">DIGITAL <span>RENAISSANCE</span></div>
