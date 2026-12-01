@@ -107,5 +107,12 @@ jobs:
       - name: Roll back a failed launch
         if: (failure() || cancelled()) && (steps.publish.outputs.published_now == 'true' || steps.publish.outputs.publishing == 'true')
         run: |
-          gumroad products unpublish "${{ steps.publish.outputs.id }}" --json --no-input --quiet --yes >/dev/null
-          echo "::error::The four-gate check failed after publishing, so $SLUG has been unpublished again."
+          # The publish call may itself have been refused, in which case nothing
+          # is live: only unpublish, and only claim a rollback, if it is published.
+          state="$(gumroad products list --all --json --no-input --quiet | jq -r --arg id "${{ steps.publish.outputs.id }}" '.products[] | select(.id == $id) | .published')"
+          if [ "$state" = "true" ]; then
+            gumroad products unpublish "${{ steps.publish.outputs.id }}" --json --no-input --quiet --yes >/dev/null
+            echo "::error::The launch did not pass every gate, so $SLUG has been unpublished again."
+          else
+            echo "::error::Publishing $SLUG did not complete; it is not live, so there was nothing to roll back."
+          fi
