@@ -20,7 +20,7 @@
 :root{
  --bg:#05080a;--bg2:#071015;--panel:#09151b;--panel2:#0c1a21;
  --cyan:#49e6ff;--cyan2:#19b9df;--cyan3:#08748e;--gold:#d4ad55;
- --text:#edf9fb;--muted:#8ba4aa;--dim:#52666c;--line:rgba(73,230,255,.13);
+ --text:#edf9fb;--muted:#8ba4aa;--dim:#7d9297;--line:rgba(73,230,255,.13);
  --mono:"Space Mono",monospace;--sans:"DM Sans",sans-serif;--display:"Syne",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:45px 0}
 .footer-note{color:var(--dim);font-size:11px;margin-top:8px}
 .footer-links{display:flex;gap:20px;flex-wrap:wrap}
 .footer-links a{color:var(--dim);text-decoration:none;font:700 8px var(--mono);letter-spacing:1.5px;text-transform:uppercase}.footer-links a:hover{color:var(--cyan)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.js .reveal.in{opacity:1;transform:none}
 @media(max-width:900px){
  .nav-links{display:none}.menu{display:block}
  .nav.mobile-open .nav-links{display:flex;position:absolute;top:72px;left:0;right:0;padding:18px 20px;background:rgba(5,8,10,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav.mobile-open .nav-links a{padding:12px 0}
@@ -167,12 +167,13 @@ footer{border-top:1px solid var(--line);padding:45px 0}
 }
 @media(max-width:600px){
  .container{width:min(100% - 28px,1180px)}section{padding:75px 0}.nav-inner{padding:0 14px}
- h1{font-size:clamp(47px,16vw,76px);letter-spacing:-3px}.hero{padding-top:110px}.hero-visual{min-height:300px}.orbit{width:290px}.orbit-center{inset:37%}
+ h1{font-size:clamp(40px,12.5vw,76px);letter-spacing:-2px}.hero{padding-top:110px}.hero-visual{min-height:300px}.orbit{width:290px}.orbit-center{inset:37%}
  .scroll-cue{display:none}.rescue{padding-bottom:75px}.rescue-list{grid-template-columns:1fr}.services,.proof{grid-template-columns:1fr}.proof-item{border-right:0!important;border-bottom:1px solid var(--line)!important}.proof-item:last-child{border-bottom:0!important}
  .map-card{min-height:235px;padding:25px}.steps .step{min-height:230px;padding:28px}.products .product{min-height:270px}
  form{grid-template-columns:1fr;padding:20px}.field.full{grid-column:auto}.form-note{grid-column:auto}.audit-grid{gap:22px}.footer-inner{flex-direction:column;align-items:flex-start}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -194,8 +195,8 @@ footer{border-top:1px solid var(--line);padding:45px 0}
 <header class="nav" id="nav">
  <div class="container nav-inner">
   <a class="logo" href="#"><span class="logo-mark">D</span> DIGITAL RENAISSANCE</a>
-  <button class="menu" id="menu" aria-label="Open menu">☰</button>
-  <div class="nav-links">
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  <div class="nav-links" id="nav-links">
    <a href="#systems">Systems</a><a href="#services">Services</a><a href="#products">Products</a><a href="#audit">Audit</a><a href="#audit" class="nav-cta">Work With Me</a>
   </div>
  </div>
@@ -282,10 +283,10 @@ footer{border-top:1px solid var(--line);padding:45px 0}
    <div class="audit-point"><b>Priority moves</b><span>Get the two or three changes I'd make before touching anything else.</span></div>
   </div>
   <form onsubmit="handleSubmit(event)" action="https://formspree.io/f/mwvrvqba" method="POST">
-   <div class="field"><label>Name</label><input name="name" placeholder="Your name" required></div>
-   <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@example.com" required></div>
-   <div class="field full"><label>Website</label><input type="url" name="website" placeholder="https://yourwebsite.com" required></div>
-   <div class="field full"><label>Biggest problem</label><textarea name="challenge" placeholder="What feels broken, slow, confusing or expensive right now?" required></textarea></div>
+   <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your name" required></div>
+   <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" placeholder="you@example.com" required></div>
+   <div class="field full"><label for="f-website">Website</label><input id="f-website" type="url" name="website" placeholder="https://yourwebsite.com" required></div>
+   <div class="field full"><label for="f-challenge">Biggest problem</label><textarea id="f-challenge" name="challenge" placeholder="What feels broken, slow, confusing or expensive right now?" required></textarea></div>
    <button class="btn btn-primary" type="submit">Find My Biggest Leak ↗</button>
    <div class="form-note">No pitch. No spam. Direct, useful feedback.</div>
   </form>
@@ -302,12 +303,14 @@ footer{border-top:1px solid var(--line);padding:45px 0}
 
 <script>
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');
-menu?.addEventListener('click',()=>nav.classList.toggle('mobile-open'));
-document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('mobile-open')));
+menu?.addEventListener('click',()=>menu.setAttribute('aria-expanded',nav.classList.toggle('mobile-open')));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('mobile-open');menu?.setAttribute('aria-expanded','false')}));
 
 const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+// Sections are hidden (.js .reveal) only from here, once the observer that reveals them is running.
+document.documentElement.classList.add('js');
 
 const svg=document.getElementById('network'), nodes=document.getElementById('nodes'), packets=document.getElementById('packets');
 const pts=[{x:100,y:180},{x:360,y:120},{x:620,y:210},{x:900,y:130},{x:1190,y:230},{x:1480,y:120},{x:70,y:520},{x:310,y:390},{x:560,y:470},{x:820,y:360},{x:1090,y:490},{x:1450,y:400},{x:160,y:850},{x:420,y:720},{x:700,y:810},{x:980,y:680},{x:1260,y:790},{x:1510,y:660}];
@@ -320,7 +323,7 @@ if(!prefersReduced){
 }
 let mx=0,my=0;
 window.addEventListener('pointermove',e=>{mx=(e.clientX/window.innerWidth-.5);my=(e.clientY/window.innerHeight-.5);if(!prefersReduced){document.querySelector('.hero-visual')?.style.setProperty('transform',`translate(${mx*-7}px,${my*-7}px)`);svg.style.transform=`translate(${mx*5}px,${my*5}px)`}}, {passive:true});
-function handleSubmit(e){e.preventDefault();const form=e.currentTarget;const btn=form.querySelector('button');btn.textContent='SENDING...';fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}).then(r=>{if(r.ok){form.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:35px"><div class="mono cyan">TRANSMISSION RECEIVED</div><h3 style="font:800 30px var(--display);margin:12px 0">Good. Now we can find the leak.</h3><p style="color:var(--muted);line-height:1.7">I'll review the information and come back with the highest-impact moves.</p></div>'}else{throw new Error()}}).catch(()=>{btn.textContent='TRY AGAIN ↗'})}
+function handleSubmit(e){e.preventDefault();const form=e.currentTarget;const btn=form.querySelector('button');btn.textContent='SENDING...';fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}).then(r=>{if(r.ok){form.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:35px"><div class="mono cyan">TRANSMISSION RECEIVED</div><h3 style="font:800 30px var(--display);margin:12px 0">Good. Now we can find the leak.</h3><p style="color:var(--muted);line-height:1.7">I’ll review the information and come back with the highest-impact moves.</p></div>'}else{throw new Error()}}).catch(()=>{btn.textContent='TRY AGAIN ↗'})}
 </script>
 </body>
 </html>

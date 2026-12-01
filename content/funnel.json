@@ -1,0 +1,17 @@
+{
+  "note": "Appended in this order to every queued post and Gumroad email. Each tier points at a product that is live on the store (checked 30 Nov 2026), at its real price. The V3 brief named a $7 Micro-Manual and a $47 Claude Operator Blueprint; neither exists, and the closest live product, The Claude Operator, is $27 at /l/claude-operator. Change the flagship line only once the product it names is live at that price.",
+  "tiers": [
+    {
+      "id": "freebie",
+      "text": "---\nFree: The 10-Minute Problem Finder https://digitalrena1ssance.gumroad.com/l/yorwpz"
+    },
+    {
+      "id": "entry",
+      "text": "Next step ($7): the Digital Renaissance Starter Pack https://digitalrena1ssance.gumroad.com/l/starter-pack"
+    },
+    {
+      "id": "flagship",
+      "text": "Go deeper ($27): The Claude Operator course https://digitalrena1ssance.gumroad.com/l/claude-operator"
+    }
+  ]
+}

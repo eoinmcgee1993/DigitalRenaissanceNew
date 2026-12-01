@@ -1,0 +1,116 @@
+name: V3 Pipeline (Vercel + Buffer dispatch)
+
+# Deploys are not done here. The Vercel project is linked to this repository,
+# so Vercel's Git integration builds every push (main goes to production, other
+# branches get previews). Deploying again from Actions would ship each commit
+# twice. `npm run deploy:prebuilt` is the manual fallback if the integration is
+# ever unavailable.
+#
+# This workflow gates the deploy (pre-flight), sends queued posts to Buffer and
+# to the Gumroad audience, and keeps the funnel products on Gumroad.
+# The schedule only retries posts a previous run could not send; queue files
+# already in content/dispatch-ledger.json are never sent again.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Pre-flight
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/v3-preflight.js
+      - name: Send-once tests
+        run: npm test
+
+  dispatch:
+    name: Buffer dispatch
+    needs: preflight
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Two runs at once could both see a post as unsent and both send it.
+    concurrency:
+      group: buffer-dispatch
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Stop if an earlier run's sends were never recorded
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          count="$(gh api "repos/${{ github.repository }}/actions/artifacts?name=unrecorded-ledger" --jq '[.artifacts[] | select(.expired | not)] | length')"
+          if [ "$count" != "0" ]; then
+            echo "::error::An earlier run sent posts it could not record on main (artifact unrecorded-ledger). Merge it into content/dispatch-ledger.json and delete the artifact; until then nothing is sent, so nothing goes out twice."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        id: checkout
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Send queued posts
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_IDS: ${{ vars.BUFFER_CHANNEL_IDS }}
+          # Unset means "draft". Set the repository variable to "queue" to post without approval.
+          DISPATCH_MODE: ${{ vars.DISPATCH_MODE }}
+        run: node scripts/dispatch-buffer.js
+      # Gumroad goes through the gumroad CLI, the same tool its MCP connector
+      # wraps. It runs even when a Buffer send failed: the two are independent.
+      - uses: actions/setup-go@v5
+        if: ${{ !cancelled() }}
+        with:
+          go-version: "1.25.x"
+      - name: Install the Gumroad CLI
+        if: ${{ !cancelled() }}
+        run: |
+          go install github.com/antiwork/gumroad-cli/cmd/gumroad@v0.20261028.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Email queued posts to the Gumroad audience
+        if: ${{ !cancelled() }}
+        env:
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+          DISPATCH_MODE: ${{ vars.DISPATCH_MODE }}
+          GUMROAD_EMAIL_AUDIENCE: ${{ vars.GUMROAD_EMAIL_AUDIENCE }}
+        run: node scripts/publish-gumroad.js posts
+      - name: Keep the funnel products on Gumroad
+        if: ${{ !cancelled() }}
+        env:
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: node scripts/publish-gumroad.js products
+      # Runs even when some sends failed, so the ones that succeeded are recorded
+      # and not sent again. scripts/record-ledger.sh explains how it cannot lose one.
+      - name: Record what was sent
+        id: record
+        if: always() && steps.checkout.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash scripts/record-ledger.sh "$RUNNER_TEMP"
+      # Kept for 90 days. While it exists, the guard step at the top of this job
+      # stops every run, because main's ledger is missing sends that happened.
+      - name: Keep the unrecorded ledger
+        # always(): a cancelled run is exactly when pending sends need keeping.
+        if: always() && steps.record.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unrecorded-ledger
+          path: ${{ runner.temp }}/unrecorded-ledger.json
+          retention-days: 90
+          if-no-files-found: error
