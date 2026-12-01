@@ -36,7 +36,7 @@ CLI logged in: `npm run deploy:prebuilt`.
 | `BUFFER_API_KEY` | repository secret | Key from publish.buffer.com/settings/api |
 | `BUFFER_CHANNEL_IDS` | repository variable | Comma-separated Buffer channel ids |
 | `DISPATCH_MODE` | repository variable | `draft` (default: Buffer drafts and Gumroad email drafts to approve) or `queue` (Buffer posts at the next queue slot and the Gumroad email is sent at once) |
-| `GUMROAD_ACCESS_TOKEN` | repository secret | Already used by the launch gate |
+| `GUMROAD_ACCESS_TOKEN` | repository secret | Not set yet (as of 1 Dec 2026); the launch gate needs it too. Create one in Gumroad under Settings → Advanced → Applications |
 | `GUMROAD_EMAIL_AUDIENCE` | repository variable | `followers` (default), `customers` or `all` |
 
 Until the key and channels are set, dispatch logs a warning and sends nothing.
