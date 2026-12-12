@@ -1,25 +1,33 @@
 # Digital Renaissance
 
-The website at https://digital-renaissance.tech: plain HTML, no build step.
+The website at https://digital-renaissance.tech is a plain HTML, CSS and JavaScript publication and digital workshop. No frontend build step is required.
 
-- `site/` is what gets published: `index.html`, `products.html` (`/products`),
-  `blog.html` (`/blog`), plus `notes/` and `money-machine/`.
-- `money-machine/` holds the tests and 3D-model build for the Money Machine
-  page in `site/money-machine/`: `npm test` from inside that folder.
-- `supabase/`, `CONTENT_OS.md` and `EDITORIAL_SYSTEM.md` are the content
-  pipeline notes and schema.
+## Site map
+
+- `site/index.html`: homepage.
+- `site/products.html`: The Armoury, served at `/products`.
+- `site/blog.html`: Journal, served at `/blog`.
+- `site/forge.html`: The Forge, served at `/forge`.
+- `site/archive.html`: subject index, served at `/archive`.
+- `site/about.html`: about the publication, served at `/about`.
+- `site/dispatch.html`: Dispatch landing page, served at `/dispatch`.
+- `site/notes/`: individual essays and field notes.
+- `site/money-machine/`: standalone Money Machine experiment.
+- `site/assets/site.css` and `site/assets/site.js`: shared presentation and interaction layer.
+
+Read `DESIGN.md` for the V3 visual system and `CLAUDE.md` for project-specific coding and release guardrails.
 
 ## Deploying
 
-Vercel serves the site: project `digital-renaissance-site` in the
-`eoins-projects-99ff5888` team, linked to this repository. `vercel.json`
-publishes `site/` with no build step and `cleanUrls` on, so `/products` serves
-`products.html`. Every push to `main` deploys to production and every other
-branch gets a preview. Netlify is no longer used; `scripts/v3-preflight.js`
-fails if a `netlify.toml` comes back.
+Vercel publishes `site/` using `vercel.json`, with no build step and `cleanUrls` enabled. The V3 review project is `digital-renaissance-v3-preview`, linked to this repository in the `eoins-projects-99ff5888` team. It has no custom domain attached.
 
-If the Git integration is unavailable, deploy from a checkout with the Vercel
-CLI logged in: `npm run deploy:prebuilt`.
+The redesign is isolated on `redesign/v3-noir-editorial-2026` and reviewed in pull request #7. Do not merge to `main`, change the production domain, or repoint DNS without explicit owner approval. The existing `digital-renaissance.tech` domain has not been changed by this redesign.
+
+Beehiiv is the selected newsletter platform for Dispatch. The publication URL and embed details are not present in the repository, so Dispatch currently serves as an editorial landing page rather than pretending to collect email signups.
+
+Netlify is not used. `scripts/v3-preflight.js` fails if a `netlify.toml` returns.
+
+If the Git integration is unavailable, deploy from a checkout with the Vercel CLI logged in: `npm run deploy:prebuilt`.
 
 ## V3 pipeline (`.github/workflows/v3-pipeline.yml`)
 
