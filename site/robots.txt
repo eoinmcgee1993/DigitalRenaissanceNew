@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://digital-renaissance.tech/sitemap.xml
