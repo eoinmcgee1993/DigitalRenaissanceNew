@@ -26,7 +26,7 @@ Do not copy a reference site. Build a coherent Digital Renaissance identity.
 - Preserve existing product names, Gumroad URLs and prices.
 - Preserve the existing Formspree audit endpoint unless the owner explicitly changes it.
 - Do not invent testimonials, audience numbers, conversion rates or client results.
-- Do not publish a fake newsletter form. Dispatch remains an editorial landing page until the email provider and signup destination are confirmed.
+- Beehiiv is the selected newsletter platform for Dispatch. No publication URL or embed details are currently available. Do not invent a signup endpoint or publish a fake newsletter form; keep Dispatch as an editorial landing page until the real signup destination is supplied.
 - Keep editorial writing direct, evidence-aware and independent. Distinguish fact from opinion.
 
 ## Quality gates

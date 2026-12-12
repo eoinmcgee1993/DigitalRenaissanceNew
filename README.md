@@ -23,6 +23,8 @@ Vercel publishes `site/` using `vercel.json`, with no build step and `cleanUrls`
 
 The redesign is isolated on `redesign/v3-noir-editorial-2026` and reviewed in pull request #7. Do not merge to `main`, change the production domain, or repoint DNS without explicit owner approval. The existing `digital-renaissance.tech` domain has not been changed by this redesign.
 
+Beehiiv is the selected newsletter platform for Dispatch. The publication URL and embed details are not present in the repository, so Dispatch currently serves as an editorial landing page rather than pretending to collect email signups.
+
 Netlify is not used. `scripts/v3-preflight.js` fails if a `netlify.toml` returns.
 
 If the Git integration is unavailable, deploy from a checkout with the Vercel CLI logged in: `npm run deploy:prebuilt`.
