@@ -36,4 +36,30 @@
     update();
   }
   document.querySelectorAll('[data-year]').forEach(node => node.textContent = new Date().getFullYear());
+
+  document.querySelectorAll('[data-audit-form]').forEach(form => {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      const status = form.querySelector('[data-form-status]');
+      const original = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      status.classList.remove('success','error');
+      status.textContent = 'Sending your details securely...';
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('Form submission failed');
+        form.reset();
+        status.classList.add('success');
+        status.textContent = 'Received. I’ll review the details and come back with the most useful next steps.';
+      } catch (error) {
+        status.classList.add('error');
+        status.textContent = 'That didn’t go through. Please try again in a moment.';
+      } finally {
+        button.disabled = false;
+        button.textContent = original;
+      }
+    });
+  });
 })();
