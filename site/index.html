@@ -178,7 +178,7 @@ nav {
 }
 
 .h-stats {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid rgba(201,168,76,.12);
   padding-top: 24px;
   animation: fUp .6s ease .6s both;
@@ -248,7 +248,7 @@ section { padding: 80px; }
   font-size: clamp(15px, 1.5vw, 20px); font-style: italic;
   font-weight: 300; color: var(--grey); margin-bottom: 48px;
 }
-.who-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 40px; }
+.who-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-bottom: 40px; }
 .who-card {
   background: var(--card); padding: 36px 28px;
   border: 1px solid rgba(201,168,76,.06);
@@ -297,7 +297,7 @@ section { padding: 80px; }
 .how { background: var(--deep); }
 .how-intro { font-size: 14px; font-weight: 300; line-height: 1.85; color: var(--muted); max-width: 520px; margin-bottom: 48px; }
 .how-intro strong { color: var(--white); font-weight: 500; }
-.how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 36px; }
+.how-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 36px; }
 .how-step {
   background: var(--card); padding: 36px 28px;
   border: 1px solid rgba(201,168,76,.06); position: relative;
@@ -375,7 +375,7 @@ section { padding: 80px; }
 .audit-inner .s-eyebrow::before { display: none; }
 .audit-inner .s-eyebrow::after { content: ""; width: 24px; height: 1px; background: var(--gold); display: block; }
 .audit-inner .s-body { text-align: left; max-width: 520px; margin: 0 auto 36px; }
-.audit-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-bottom: 36px; }
+.audit-3 { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; margin-bottom: 36px; }
 .a3-card { background: var(--card); padding: 24px 20px; border: 1px solid rgba(201,168,76,.08); text-align: left; }
 .a3-icon { font-size: 20px; margin-bottom: 10px; }
 .a3-title { font-family: "Cormorant Garamond", serif; font-size: 17px; font-weight: 600; margin-bottom: 7px; }
@@ -391,6 +391,57 @@ section { padding: 80px; }
 .f-submit { grid-column: 1/-1; padding: 16px; background: var(--gold); color: var(--black); border: none; cursor: pointer; font-family: "Space Mono", monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; transition: background .2s; }
 .f-submit:hover { background: var(--gold-l); }
 .f-note { grid-column: 1/-1; text-align: center; font-size: 11px; color: #444; margin-top: 2px; }
+
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.audit-form { grid-template-columns: 1fr; text-align: left; }
+.f-step { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.f-step[hidden], .f-done[hidden] { display: none; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.f-label { font-size: 9px; color: var(--gold); }
+.f-label em { color: var(--grey); font-style: normal; text-transform: none; letter-spacing: 0; font-family: "DM Sans", sans-serif; font-size: 11px; }
+.f-input, .f-select, .f-textarea { font-size: 15px; padding: 14px 16px; border-color: rgba(255,255,255,.1); }
+.f-input::placeholder, .f-textarea::placeholder { color: rgba(240,240,240,.28); }
+.f-progress { display: flex; align-items: center; gap: 10px; }
+.f-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold-d); background: transparent; transition: background .3s; }
+.f-dot.on { background: var(--gold); border-color: var(--gold); }
+.f-bar { flex: 1; height: 1px; background: rgba(201,168,76,.15); position: relative; }
+.f-bar i { position: absolute; inset: 0; width: 0; background: var(--gold); transition: width .4s ease; }
+.f-steptext { font-family: "Space Mono", monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-top: -6px; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 8px 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.02); font-size: 12.5px; color: var(--muted); line-height: 1.3; transition: all .2s; }
+.chip:hover span { border-color: var(--gold-d); color: var(--white); }
+.chip input:checked + span { border-color: var(--gold); background: rgba(201,168,76,.1); color: var(--gold-l); }
+.chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.f-err { display: none; font-size: 11.5px; color: #e08a6a; }
+.f-group.bad .f-err { display: block; }
+.f-group.bad .f-input, .f-group.bad .f-textarea, .f-group.bad .chip span { border-color: rgba(224,138,106,.5); }
+.f-count { align-self: flex-end; font-family: "Space Mono", monospace; font-size: 9px; color: var(--grey); margin-top: -2px; }
+.f-actions { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+.f-back { background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,.12); padding: 0 20px; cursor: pointer; font-family: "Space Mono", monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+.f-back:hover { color: var(--white); border-color: var(--gold-d); }
+.f-submit:disabled { opacity: .6; cursor: wait; }
+.f-actions .f-submit { grid-column: auto; }
+.f-actions .f-back { min-height: 48px; }
+.f-note { color: var(--grey); font-size: 12px; }
+.f-note.err { color: #e08a6a; }
+.f-done { text-align: center; padding: 12px 8px 4px; }
+.f-done-icon { color: var(--gold); font-size: 22px; margin-bottom: 10px; }
+.f-done-title { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 600; margin-bottom: 8px; }
+.f-done-text { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+.f-done-list { list-style: none; counter-reset: d; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: left; }
+.f-done-list li { counter-increment: d; background: rgba(201,168,76,.05); border: 1px solid rgba(201,168,76,.12); padding: 14px; font-size: 13px; color: var(--muted); }
+.f-done-list li::before { content: "0" counter(d); display: block; font-family: "Space Mono", monospace; font-size: 9px; color: var(--gold); letter-spacing: 2px; margin-bottom: 6px; }
+@media(max-width:960px) {
+  .h-stats { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+  .who-cards, .how-steps, .audit-3 { grid-template-columns: 1fr; }
+  .f-row, .f-done-list { grid-template-columns: 1fr; }
+  .chips { grid-template-columns: repeat(2, 1fr); }
+  .audit-form { padding: 22px; }
+}
+@media(min-width:961px) and (max-width:1200px) { .how-steps { grid-template-columns: repeat(2, 1fr); } }
 
 /* ── FOOTER ── */
 footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display: flex; align-items: center; justify-content: space-between; }
@@ -618,8 +669,9 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
     <h1 class="h-name">Eoin<br>McGee</h1>
     <p class="h-headline">AI systems, digital products and business infrastructure, built for independent operators.</p>
     <div class="h-proof">
-      <span class="h-proof-item">✦ 30+ digital products live</span>
-      <span class="h-proof-item">✦ $M+ revenue unlocked for clients</span>
+      <span class="h-proof-item">✦ $1M+ revenue unlocked for clients</span>
+      <span class="h-proof-item">✦ 50+ businesses systemised</span>
+      <span class="h-proof-item">✦ 14 products live on Gumroad</span>
       <span class="h-proof-item">✦ Free business audit</span>
     </div>
     <p class="h-copy">The Digital Renaissance is for businesses and individuals who are done guessing. Whether you're scaling a brand or building income from scratch, this is about one thing. <strong>Clear systems that make money, remove noise, and actually last.</strong></p>
@@ -630,9 +682,10 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
     </div>
     <p class="h-note">No fluff. No shortcuts. Just what works.</p>
     <div class="h-stats">
-      <div><div class="h-stat-n">$M+</div><div class="h-stat-l">Revenue Unlocked</div></div>
+      <div><div class="h-stat-n">$1M+</div><div class="h-stat-l">Revenue Unlocked</div></div>
       <div><div class="h-stat-n">50+</div><div class="h-stat-l">Businesses Systemised</div></div>
-      <div><div class="h-stat-n">∞</div><div class="h-stat-l">Clinics · Real Estate · SMEs</div></div>
+      <div><div class="h-stat-n">14</div><div class="h-stat-l">Products Live</div></div>
+      <div><div class="h-stat-n">48h</div><div class="h-stat-l">Audit Turnaround</div></div>
     </div>
   </div>
 </section>
@@ -675,6 +728,11 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
       <div class="who-card-title">The ones who know they're capable of more</div>
       <div class="who-card-body"><p>You're not lazy. Not lacking discipline. You've just never been shown how to build things properly, with clarity, leverage, and intent.</p><p><strong style="color:var(--white)">That ends here.</strong></p></div>
     </div>
+    <div class="who-card">
+      <div class="who-card-n">04</div>
+      <div class="who-card-title">The practice that's great at the work but invisible online</div>
+      <div class="who-card-body"><p>Clinics, firms and service businesses that deliver, but don't show up. Your next client is asking ChatGPT and Google before they ever call. If you're not in the answer, you don't exist to them.</p><p><strong style="color:var(--white)">That's fixable.</strong></p></div>
+    </div>
   </div>
   <div class="yn">
     <div class="yn-box yn-yes">
@@ -692,6 +750,7 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
         <li>You're looking for shortcuts</li>
         <li>You want overnight results</li>
         <li>You jump from idea to idea without committing</li>
+        <li>You want someone else to do the thinking for you</li>
       </ul>
     </div>
   </div>
@@ -706,7 +765,7 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
 <!-- HOW -->
 <section id="how" class="how">
   <div class="s-eyebrow">How It Works</div>
-  <h2 class="s-title">Three steps.<br><em>One system.</em></h2>
+  <h2 class="s-title">Four steps.<br><em>One system.</em></h2>
   <p class="how-intro">You don't need more information. <strong>You need a system you can actually follow.</strong></p>
   <div class="how-steps">
     <div class="how-step">
@@ -724,6 +783,12 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
     <div class="how-step">
       <div class="step-n">3</div>
       <div class="step-label">Step Three</div>
+      <div class="step-title">Automate the Repetition</div>
+      <div class="step-body"><p>Anything you do the same way every week gets handed to software: follow ups, bookings, reports, content.</p><p><em>Your time goes to the work only you can do.</em></p></div>
+    </div>
+    <div class="how-step">
+      <div class="step-n">4</div>
+      <div class="step-label">Step Four</div>
       <div class="step-title">Create Leverage</div>
       <div class="step-body"><p>Once the system is in place, you scale it. More output, better results, less wasted energy.</p><p><em>You're no longer starting over every day.</em></p></div>
     </div>
@@ -826,38 +891,56 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
     <div class="audit-3">
       <div class="a3-card"><div class="a3-icon">◎</div><div class="a3-title">Systems Audit</div><div class="a3-text">Where your setup is bleeding time, money or attention without you realising it.</div></div>
       <div class="a3-card"><div class="a3-icon">◈</div><div class="a3-title">Opportunities</div><div class="a3-text">Specific tools and automations that fit your business and create immediate leverage.</div></div>
-      <div class="a3-card"><div class="a3-icon">◆</div><div class="a3-title">Growth Levers</div><div class="a3-text">The two or three highest impact moves you can make right now based on where you are.</div></div>
+      <div class="a3-card"><div class="a3-icon">◆</div><div class="a3-title">Growth Levers</div><div class="a3-text">The highest impact moves you can make right now, based on where you actually are.</div></div>
+      <div class="a3-card"><div class="a3-icon">◇</div><div class="a3-title">Action Plan</div><div class="a3-text">A short, ranked list of what to do first, sent as a voice note or written breakdown.</div></div>
     </div>
-    <form class="audit-form" onsubmit="handleSubmit(event)" action="https://formspree.io/f/mwvrvqba" method="POST">
-      <div class="f-group"><label class="f-label">Your Name</label><input type="text" class="f-input" name="name" placeholder="First name" required></div>
-      <div class="f-group"><label class="f-label">Email Address</label><input type="email" class="f-input" name="email" placeholder="your@email.com" required></div>
-      <div class="f-group">
-        <label class="f-label">Business Type</label>
-        <select class="f-select f-input" name="type">
-          <option value="">Select...</option>
-          <option>Entrepreneur / Creator</option>
-          <option>Gym / Fitness Business</option>
-          <option>Clinic / Healthcare</option>
-          <option>Real Estate</option>
-          <option>E-commerce</option>
-          <option>Service Business</option>
-          <option>Other</option>
-        </select>
+    <form class="audit-form" id="auditForm" action="https://formspree.io/f/mwvrvqba" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New free audit request, digital-renaissance.tech">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="f-progress full" aria-hidden="true"><span class="f-dot on"></span><span class="f-bar"><i></i></span><span class="f-dot"></span></div>
+      <p class="f-steptext full" id="fStepText">Step 1 of 2 · About you</p>
+
+      <fieldset class="f-step full" data-step="1">
+        <div class="f-row">
+          <div class="f-group"><label class="f-label" for="fName">Your name</label><input id="fName" type="text" class="f-input" name="name" placeholder="First name" autocomplete="given-name" required><span class="f-err">Add your name</span></div>
+          <div class="f-group"><label class="f-label" for="fEmail">Email address</label><input id="fEmail" type="email" class="f-input" name="email" placeholder="you@business.com" autocomplete="email" required><span class="f-err">Add a valid email</span></div>
+        </div>
+        <div class="f-group"><label class="f-label" for="fSite">Website or main social profile <em>(optional)</em></label><input id="fSite" type="text" class="f-input" name="website" placeholder="yourbusiness.com or @handle" autocomplete="url"></div>
+        <button type="button" class="f-submit" data-next>Next: your business →</button>
+      </fieldset>
+
+      <fieldset class="f-step full" data-step="2" hidden>
+        <div class="f-group"><span class="f-label">What best describes you?</span><div class="chips" role="radiogroup">
+            <label class="chip"><input type="radio" name="type" value="Creator or solo founder" required><span>Creator or solo founder</span></label>
+            <label class="chip"><input type="radio" name="type" value="Gym or fitness" required><span>Gym or fitness</span></label>
+            <label class="chip"><input type="radio" name="type" value="Clinic or healthcare" required><span>Clinic or healthcare</span></label>
+            <label class="chip"><input type="radio" name="type" value="Legal or professional" required><span>Legal or professional</span></label>
+            <label class="chip"><input type="radio" name="type" value="Real estate" required><span>Real estate</span></label>
+            <label class="chip"><input type="radio" name="type" value="E-commerce" required><span>E-commerce</span></label>
+            <label class="chip"><input type="radio" name="type" value="Service business" required><span>Service business</span></label>
+            <label class="chip"><input type="radio" name="type" value="Other" required><span>Other</span></label>
+        </div><span class="f-err">Pick one</span></div>
+        <div class="f-group"><span class="f-label">Monthly revenue</span><div class="chips" role="radiogroup">
+            <label class="chip"><input type="radio" name="revenue" value="Pre revenue" required><span>Pre revenue</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="Under $1k" required><span>Under $1k</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="$1k to $5k" required><span>$1k to $5k</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="$5k to $20k" required><span>$5k to $20k</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="$20k to $50k" required><span>$20k to $50k</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="$50k+" required><span>$50k+</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="Prefer not to say" required><span>Prefer not to say</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="Not sure" required><span>Not sure</span></label>
+        </div><span class="f-err">Pick one</span></div>
+        <div class="f-group"><label class="f-label" for="fChallenge">Biggest challenge right now</label><textarea id="fChallenge" class="f-textarea" name="challenge" maxlength="800" placeholder="What's costing you the most: time, money or focus? One or two sentences is plenty." required></textarea><span class="f-count" id="fCount">0 / 800</span><span class="f-err">Tell me in a sentence or two</span></div>
+        <div class="f-actions"><button type="button" class="f-back" data-back>← Back</button><button type="submit" class="f-submit" id="fSend">Claim my free audit →</button></div>
+      </fieldset>
+
+      <div class="f-done full" id="fDone" hidden role="status">
+        <div class="f-done-icon">✦</div>
+        <div class="f-done-title">Received. Thank you.</div>
+        <p class="f-done-text">Here's what happens next:</p>
+        <ol class="f-done-list"><li>I review your business and online presence</li><li>I find where time, money or visibility is leaking</li><li>I rank the fixes by impact</li><li>You get the breakdown within 48 hours</li></ol>
       </div>
-      <div class="f-group">
-        <label class="f-label">Monthly Revenue</label>
-        <select class="f-select f-input" name="revenue">
-          <option value="">Select range...</option>
-          <option>Pre-revenue</option>
-          <option>$0 to $1,000</option>
-          <option>$1,000 to $5,000</option>
-          <option>$5,000 to $20,000</option>
-          <option>$20,000+</option>
-        </select>
-      </div>
-      <div class="f-group full"><label class="f-label">Biggest Challenge</label><textarea class="f-textarea" name="challenge" placeholder="What's costing you the most right now: time, money or focus?" required></textarea></div>
-      <button type="submit" class="f-submit">→ Claim My Free Audit</button>
-      <p class="f-note">No pitch. No spam. Response within 48 hours.</p>
+      <p class="f-note full" id="fNote" aria-live="polite">No pitch. No spam. Response within 48 hours.</p>
     </form>
   </div>
 </section>
@@ -884,33 +967,63 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting) e.target.style.opacity = '1'; });
 }, { threshold: 0.05 });
 
-function handleSubmit(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector(".f-submit");
-  const form = e.target;
-  
-  fetch(form.action, {
-    method: "POST",
-    body: new FormData(form),
-    headers: { "Accept": "application/json" }
-  }).then(res => {
-    if (res.ok) {
-      btn.textContent = "✓ Received. Response within 48 hours";
-      btn.style.background = "#1a3a28";
-      btn.style.color = "#6ae6a0";
-      btn.disabled = true;
-      form.reset();
-    } else {
-      btn.textContent = "Something went wrong. Try again";
-      btn.style.background = "#3a1a1a";
-      btn.style.color = "#e06a6a";
-    }
-  }).catch(() => {
-    btn.textContent = "Something went wrong. Try again";
-    btn.style.background = "#3a1a1a";
-    btn.style.color = "#e06a6a";
+(function () {
+  const form = document.getElementById("auditForm");
+  if (!form) return;
+  const steps = form.querySelectorAll(".f-step");
+  const dots = form.querySelectorAll(".f-dot");
+  const bar = form.querySelector(".f-bar i");
+  const stepText = document.getElementById("fStepText");
+  const note = document.getElementById("fNote");
+  const send = document.getElementById("fSend");
+  const ta = document.getElementById("fChallenge");
+  const count = document.getElementById("fCount");
+  ta.addEventListener("input", () => { count.textContent = ta.value.length + " / 800"; });
+
+  function check(step) {
+    let ok = true;
+    step.querySelectorAll(".f-group").forEach(g => {
+      const req = g.querySelectorAll("[required]");
+      if (!req.length) return;
+      let good;
+      if (req[0].type === "radio") good = [...req].some(r => r.checked);
+      else good = [...req].every(r => r.checkValidity() && r.value.trim().length > 0);
+      g.classList.toggle("bad", !good);
+      if (!good && ok) { ok = false; (req[0].type === "radio" ? req[0].closest(".chips").querySelector("span") : req[0]).scrollIntoView({ block: "center", behavior: "smooth" }); }
+    });
+    return ok;
+  }
+  form.addEventListener("input", e => { const g = e.target.closest(".f-group"); if (g && g.classList.contains("bad")) check(g.closest(".f-step")); });
+  function go(n) {
+    steps.forEach(s => s.hidden = s.dataset.step != n);
+    dots[1].classList.toggle("on", n === 2);
+    bar.style.width = n === 2 ? "100%" : "0";
+    stepText.textContent = n === 2 ? "Step 2 of 2 · Your business" : "Step 1 of 2 · About you";
+    const first = form.querySelector('.f-step[data-step="' + n + '"] input:not([type=hidden]), .f-step[data-step="' + n + '"] textarea');
+    if (first) first.focus({ preventScroll: true });
+  }
+  form.querySelector("[data-next]").addEventListener("click", () => { if (check(steps[0])) go(2); });
+  form.querySelector("[data-back]").addEventListener("click", () => go(1));
+  form.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && !steps[0].hidden) { e.preventDefault(); if (check(steps[0])) go(2); } });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!check(steps[1])) return;
+    send.disabled = true; send.textContent = "Sending…"; note.classList.remove("err");
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
+      .then(res => {
+        if (!res.ok) throw new Error();
+        steps.forEach(s => s.hidden = true);
+        form.querySelector(".f-progress").hidden = true; stepText.hidden = true;
+        document.getElementById("fDone").hidden = false; note.textContent = "";
+      })
+      .catch(() => {
+        send.disabled = false; send.textContent = "Claim my free audit →";
+        note.textContent = "That didn't send. Check your connection and try again.";
+        note.classList.add("err");
+      });
   });
-}
+})();
 </script>
 </body>
 </html>
