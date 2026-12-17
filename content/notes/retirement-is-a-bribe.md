@@ -12,15 +12,21 @@ The deal goes like this. Give us your forties, your thirties, your twenties if w
 
 Read that slowly and it stops sounding like a reward. It sounds like a ransom note.
 
+## How the safety net became the destination
+
 Nobody designed this as a scam. It grew out of something decent: a way to stop old people being worked until they dropped. But somewhere along the way the safety net turned into the destination. The finish line became the purpose of the race. Whole lives are now arranged around a single date in the future, and every present day is judged by how well it serves that date.
 
 Watch what that does to a person. The trip is postponed because it is not the right time. The guitar stays in its case until there is space for it. The friend in another country is promised a proper visit once things calm down. Things do not calm down. Things are designed not to calm down. The calm is the product, and it is being sold back to you at the end.
+
+## Spending a stranger's life
 
 Here is the arithmetic nobody likes to say out loud. The version of you who finally gets the free time is not the version who wanted it. That person will have a different body, different energy and fewer people left to share the days with. You are making a promise on behalf of a stranger and spending a younger person's life to keep it. And nothing guarantees the stranger turns up at all.
 
 None of this means you should torch your savings and move to a beach. Money buys options, and options are real freedom. Security is not the problem. The problem is the story wrapped around it: that life is a waiting room, that pleasure is earned in one lump sum at the end, that the only legitimate use of your best years is to accumulate permission to enjoy your worst ones.
 
 Employers love this story because it is the perfect retention plan. A person who believes their real life starts later will tolerate almost anything now. The pointless meetings, the commute that eats the evening, the manager they despise. All of it becomes bearable because it is temporary, and it stays temporary for forty years.
+
+## Four ways to stop waiting
 
 So stop treating your life as a deferred payment. Four moves.
 
