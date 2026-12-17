@@ -38,3 +38,9 @@ If the piece has nothing worth saying, don't publish it.
 
 ## Safety and evidence
 For health, biohacking, drugs, psychology, politics, technology, and other sensitive topics, distinguish evidence from speculation. Provocation is welcome. Unsupported certainty isn't.
+
+## Note format (site notes in content/notes/)
+- Break every note into sections with two or three subheadings. Each goes on its own line starting with "## ", with blank lines around it; scripts/build_note.py renders it as an h2.
+- No subheading before the opening paragraphs: the first one comes after the hook has landed.
+- Subheadings say something specific, in the same voice (never "Introduction" or "Conclusion"), and follow every other rule: no em or en dashes, never the word "AI".
+- When adding a note to site/blog.html, also add it at the top of the "blogPost" list in that page's Blog JSON-LD, in the same shape as the existing entries.
