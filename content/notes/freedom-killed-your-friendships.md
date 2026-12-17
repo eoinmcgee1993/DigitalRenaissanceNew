@@ -14,6 +14,8 @@ Then we decided all of that was a cage. In plenty of ways it was. Small places a
 
 But nobody read the terms and conditions.
 
+## What friendship actually ran on
+
 Friendship was never really built on shared values or brilliant conversation. It was built on **unplanned repetition.** Seeing the same faces when you hadn't arranged to. Being bored together. Being useful to each other without a calendar invite. Arguing, then having to sit next to them again on Thursday.
 
 The institutions that forced that contact were doing a job nobody noticed, because nobody had to notice. We dismantled the institutions and kept expecting the output.
@@ -26,11 +28,15 @@ Look at what replaced the old infrastructure.
 
 Every one of those is a convenience. Together they are a slow dissolution.
 
+## Freedom from gravity
+
 Here's the uncomfortable part. You don't actually want optional friends. You want people who will show up at 2am. But showing up at 2am is an obligation, and you have spent a decade designing obligation out of your life. You built a world where nobody can make demands on you, then wondered why nobody comes when you make demands on them.
 
 Freedom from people turns out to be a lot like freedom from gravity. Lovely for a minute. Then you drift.
 
 The self improvement industry has a predictable answer: be more intentional. Schedule the call. Set a reminder to text people. Track your friendships like a habit streak. Which is the same problem wearing a new outfit. You cannot rebuild belonging with better personal admin. A friendship managed like a to do list feels like one, on both ends.
+
+## Bind yourself
 
 The real fix is less comfortable. **Bind yourself.** Deliberately take on the kind of contact you didn't choose, and stop treating it as a cost.
 

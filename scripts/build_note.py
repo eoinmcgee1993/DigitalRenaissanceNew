@@ -8,7 +8,8 @@ Writes:
 
 Usage: python3 scripts/build_note.py <slug> [--no-images]
 Source front matter: title, kicker, deck, description, date (YYYY-MM-DD), hook.
-Body: plain paragraphs separated by blank lines; **bold** allowed.
+Body: plain paragraphs separated by blank lines; **bold** allowed; a block
+starting with '## ' becomes an <h2> subheading.
 """
 import html, json, os, re, sys
 
@@ -35,6 +36,7 @@ main{max-width:760px;margin:auto;padding:56px 24px 90px}
 h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(40px,7vw,68px);line-height:1;margin:0 0 18px;letter-spacing:-1px}
 .deck{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:23px;line-height:1.4;color:var(--gold-l);margin:0 0 14px}
 .meta{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:2px;color:#777;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:40px}
+article h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:32px;line-height:1.15;color:var(--gold-l);margin:46px 0 16px}
 article p{font-size:18.5px;margin:0 0 22px;color:rgba(240,240,240,.86)}article strong{color:#fff}
 .capture{margin:56px 0 28px;border:1px solid rgba(201,168,76,.35);background:linear-gradient(180deg,rgba(201,168,76,.08),rgba(201,168,76,.02));padding:30px}
 .capture h3,.next h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:0 0 8px;font-weight:600}
@@ -92,13 +94,14 @@ def page(slug, meta, paras):
     prods = ''.join(
         f'<a class="prod" href="{STORE}{u}{utm}" target="_blank" rel="noopener"><i>{p}</i><b>{n}</b><span>{d}</span></a>'
         for n, p, d, u in PRODUCTS)
-    words = len(' '.join(paras).split())
+    words = len(' '.join(p for p in paras if not p.startswith('## ')).split())
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": meta['title'],
                      "description": meta['description'], "datePublished": meta['date'],
                      "author": {"@type": "Person", "name": "Eoin McGee"},
                      "publisher": {"@type": "Organization", "name": "The Digital Renaissance"},
                      "image": url + 'pin.jpg', "mainEntityOfPage": url})
-    body = ''.join(f'<p>{inline(p)}</p>' for p in paras)
+    body = ''.join(f'<h2>{inline(p[3:].strip())}</h2>' if p.startswith('## ') else f'<p>{inline(p)}</p>'
+                   for p in paras)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(meta['title'])} | The Digital Renaissance</title>

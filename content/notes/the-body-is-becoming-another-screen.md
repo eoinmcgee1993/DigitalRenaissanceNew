@@ -18,6 +18,8 @@ Every morning, millions of people wake up and ask a piece of silicon how they're
 
 That's progress, apparently.
 
+## When measurement becomes authority
+
 Some of this technology is genuinely useful. Wearables can reveal patterns you'd never notice yourself. Glucose monitors can teach people about metabolism. Heart rate data can help track training load. Sleep tracking can expose habits that were previously invisible.
 
 The problem starts when **measurement quietly becomes authority.**
@@ -44,6 +46,8 @@ You don't live. You **optimise your biomarkers.**
 
 At some point, the pursuit of health becomes another form of anxiety.
 
+## The machine fantasy
+
 The biohacking world understands this better than almost anyone. There's always another intervention. Another supplement. Another protocol. Another molecule. Another wearable. Another morning routine. Another obscure longevity researcher whose podcast appearance somehow convinced you that your current biological existence is an unacceptable draft version of yourself.
 
 The industry sells a beautiful fantasy:
@@ -59,6 +63,8 @@ But there's a dangerous philosophical shift hiding underneath the optimisation o
 If your body is a machine, **when are you finally allowed to stop upgrading it?**
 
 At 25? 35? 50? Never?
+
+## Healthy and still miserable
 
 What happens when your resting heart rate is excellent, your bloodwork looks fantastic, your VO₂ max is impressive, your body fat is low, your sleep tracker is delighted...
 
@@ -81,6 +87,8 @@ Something stranger.
 We measure ourselves. Score ourselves. Track ourselves. Correct ourselves. Punish ourselves. Upgrade ourselves.
 
 Then wonder why we feel so disconnected from the thing we're supposedly trying to improve.
+
+## The variables that don't need controlling
 
 Maybe the future of biohacking isn't learning how to control every biological variable.
 

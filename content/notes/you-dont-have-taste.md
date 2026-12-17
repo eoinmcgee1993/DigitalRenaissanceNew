@@ -14,15 +14,21 @@ The sofa came from the shop everyone you know got their sofa from. The prints on
 
 That isn't taste. That's a receipt with good lighting.
 
+## Identities sold in instalments
+
 The modern market made a clever discovery. People don't really buy products. They buy proof of who they are. So it stopped selling objects and started selling identities in instalments. The runner buys the watch, the shoes, the gels, the race photos. The creative buys the notebook, the font, the bare desk with one plant. The rebel buys the contrarian newsletter that tells a very large audience the exact same rebellious thing every Tuesday.
 
 Each kit arrives with a self already installed. You never have to discover what you like. You just keep paying the subscription on who you've decided to be.
 
 Then the recommendation engines finished the job. They don't show you what's good. They show you what people like you already clicked, which is a polite way of saying they show you yourself, slightly averaged. Every loop tightens the circle. You end up living inside a mirror that charges a monthly fee.
 
+## Taste was built from friction
+
 Here's the uncomfortable part. Real taste was always expensive, and not in money. It cost time, boredom and embarrassment. You played a record you hated four times before it opened up. You read a book nobody you knew had read, with nobody to tell you whether you were allowed to like it. You wore the wrong thing, got laughed at, and decided you didn't care. Taste was built out of **friction**: things you had to work at, defend, and occasionally be wrong about in public.
 
 The market removed the friction, and the formation went with it. You can now have the finished personality delivered tomorrow. What you can't have is the person who would have been built by the struggle to get there.
+
+## Four tests for what is yours
 
 So how do you tell what is actually yours? Four tests.
 
