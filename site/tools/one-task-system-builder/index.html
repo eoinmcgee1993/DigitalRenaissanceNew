@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The One-Task System Builder | Digital Renaissance</title>
+<meta name="description" content="A free printable worksheet for turning one repeated task into a simple, repeatable process.">
+<link rel="canonical" href="https://www.digital-renaissance.tech/tools/one-task-system-builder/">
+<meta name="theme-color" content="#080808">
+<style>
+:root{color-scheme:dark;--bg:#080808;--paper:#f1f1ef;--muted:#aaa;--line:#555}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.5 Arial,sans-serif}
+.wrap{max-width:850px;margin:auto;padding:34px 26px 70px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:34px}
+.brand{font:700 13px monospace;letter-spacing:3px}.brand span{color:#999;font-weight:400}.mark{font:10px monospace;letter-spacing:2px;color:#999}
+h1{font:700 clamp(36px,7vw,58px)/.95 Georgia,serif;letter-spacing:-1px;margin:0 0 14px;text-transform:uppercase}
+.intro{color:#bbb;max-width:650px;margin:0 0 30px}.rule{height:1px;background:var(--line);margin:26px 0}
+.section{margin:26px 0}.section h2{font:700 17px monospace;letter-spacing:1px;text-transform:uppercase;margin:0 0 6px}
+.section p{margin:0 0 12px;color:#aaa;font-size:13px}
+label{display:block;font:10px monospace;letter-spacing:1.5px;text-transform:uppercase;color:#aaa;margin:14px 0 6px}
+input,textarea{width:100%;border:1px solid #555;background:#111;color:#fff;padding:11px;font:14px Arial,sans-serif;border-radius:0}
+textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.check{border:1px solid #444;padding:12px;font-size:13px;color:#ddd}
+.actions{display:flex;gap:12px;margin:32px 0;flex-wrap:wrap}
+button,a.btn{border:0;background:#f1f1ef;color:#080808;padding:13px 18px;font:700 10px monospace;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;cursor:pointer}
+a.back{color:#aaa;font:10px monospace;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;align-self:center}
+.note{font-size:12px;color:#888;border-top:1px solid #444;padding-top:16px}
+@media(max-width:600px){.two,.checks{grid-template-columns:1fr}.top{align-items:flex-start;gap:10px;flex-direction:column}}
+@media print{
+  :root{color-scheme:light}body{background:#fff;color:#111;font-size:12px}.wrap{max-width:none;padding:0}
+  .top{border-color:#aaa}.brand,.mark,label{color:#333}h1{font-size:34px}.intro,.section p,.note{color:#444}
+  .section h2{color:#111}input,textarea{background:#fff;color:#111;border-color:#999;min-height:32px}
+  textarea{min-height:58px}.actions,.back{display:none!important}.check{color:#111;border-color:#999}
+  .rule{background:#aaa}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><div class="brand">DIGITAL <span>RENAISSANCE</span></div><div class="mark">FIELD TOOL / 001</div></div>
+<h1>The One-Task<br>System Builder</h1>
+<p class="intro">Pick one task that keeps coming back. Build the smallest useful process that makes the next run easier. Fill this in on screen, or print it and use a pen. Your data stays in this browser session and isn't sent anywhere.</p>
+<div class="rule"></div>
+<section class="section">
+<h2>01 / Choose the repeat offender</h2><p>Start with something you've done at least three times recently. Keep the scope small.</p>
+<label for="task">Task or recurring problem</label><input id="task" type="text" placeholder="Example: replying to new customer enquiries">
+<div class="two"><div><label for="frequency">How often does it happen?</label><input id="frequency" type="text" placeholder="Daily, weekly, after each sale..."></div><div><label for="cost">What does it currently cost?</label><input id="cost" type="text" placeholder="Time, errors, delays, frustration..."></div></div>
+</section>
+<div class="rule"></div>
+<section class="section">
+<h2>02 / Define finished</h2><p>Describe the result, not the activity. Someone should be able to tell whether it's done.</p>
+<label for="outcome">The finished outcome</label><textarea id="outcome" placeholder="When this task is complete, what is true?"></textarea>
+</section>
+<div class="rule"></div>
+<section class="section">
+<h2>03 / Write the steps</h2><p>List the actions in order. Remove steps that don't change the result.</p>
+<label for="steps">The process, step by step</label><textarea id="steps" placeholder="1.&#10;2.&#10;3.&#10;4."></textarea>
+</section>
+<div class="rule"></div>
+<section class="section">
+<h2>04 / Gather the assets</h2><p>Collect what the process needs so nobody has to hunt for it again.</p>
+<label for="assets">Links, files, templates, examples and tools</label><textarea id="assets" placeholder="Where everything lives, and what needs to be ready before starting."></textarea>
+</section>
+<div class="rule"></div>
+<section class="section">
+<h2>05 / Set the trigger and owner</h2><p>Decide what starts the process and who is responsible for finishing it.</p>
+<div class="two"><div><label for="trigger">What starts this task?</label><textarea id="trigger" placeholder="A form arrives, a date comes around, a payment clears..."></textarea></div><div><label for="owner">Who owns the result?</label><textarea id="owner" placeholder="One person, role or team."></textarea></div></div>
+<label for="done">What proves it's complete?</label><textarea id="done" placeholder="A sent confirmation, updated record, delivered file, resolved request..."></textarea>
+</section>
+<div class="rule"></div>
+<section class="section">
+<h2>06 / Test it twice</h2><p>The first run finds missing information. The second checks whether the process is repeatable.</p>
+<div class="two"><div><label for="test1">What failed or was missing on run one?</label><textarea id="test1"></textarea></div><div><label for="test2">What changed on run two?</label><textarea id="test2"></textarea></div></div>
+<label for="next">The next improvement</label><textarea id="next" placeholder="One change that makes the next run easier, faster or more reliable."></textarea>
+</section>
+<div class="actions"><button type="button" onclick="window.print()">Print / Save as PDF</button><a class="btn" href="https://digitalrena1ssance.gumroad.com/l/yorwpz?utm_source=dr-worksheet&utm_campaign=one-task-system-builder" target="_blank" rel="noopener">Get the free Problem Finder</a><a class="back" href="/notes/stop-doing-the-same-work-twice/">Back to the article</a></div>
+<p class="note">Digital Renaissance / Build systems. Cut noise. Make money. This worksheet doesn't save or transmit your answers. Use your browser's print dialogue to save a copy as PDF.</p>
+</main>
+</body></html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .16"/></feComponentTransfer></filter><linearGradient id="shade" x2="1" y2="1"><stop stop-color="#292929"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>
+<rect width="1200" height="1600" fill="url(#shade)"/><rect width="1200" height="1600" filter="url(#grain)" opacity=".55"/>
+<rect x="64" y="64" width="1072" height="1472" fill="none" stroke="#aaa" stroke-opacity=".45" stroke-width="2"/>
+<text x="112" y="180" fill="#eee" font-family="Arial,sans-serif" font-size="32" letter-spacing="9" font-weight="700">DIGITAL RENAISSANCE</text>
+<text x="112" y="420" fill="#999" font-family="monospace" font-size="22" letter-spacing="8">FIELD NOTES / THE GRIND</text>
+<text x="112" y="620" fill="#f2f2f2" font-family="Georgia,serif" font-size="108" font-weight="700">STOP DOING</text>
+<text x="112" y="745" fill="#f2f2f2" font-family="Georgia,serif" font-size="108" font-weight="700">THE SAME</text>
+<text x="112" y="870" fill="#f2f2f2" font-family="Georgia,serif" font-size="108" font-weight="700">WORK TWICE.</text>
+<path d="M112 960H390" stroke="#eee" stroke-width="5"/>
+<text x="112" y="1050" fill="#bbb" font-family="Georgia,serif" font-size="38" font-style="italic">Build the process once.</text>
+<text x="112" y="1105" fill="#bbb" font-family="Georgia,serif" font-size="38" font-style="italic">Make the next run easier.</text>
+<text x="112" y="1450" fill="#888" font-family="monospace" font-size="20" letter-spacing="5">BUILD SYSTEMS / CUT NOISE / MAKE MONEY</text>
+</svg>

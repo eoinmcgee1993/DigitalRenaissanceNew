@@ -33,11 +33,15 @@ Reject or rewrite if:
 - Provocation exists only for shock value.
 
 ## Distribution rule
-Substack publishing is not currently connected. The system therefore prepares publication-ready content and distribution queues rather than pretending it can publish to an account it cannot access.
+Beehiiv is the preferred home for the DR email list and newsletter publishing. Prepare a native Beehiiv newsletter and web edition for each approved campaign. Do not invent publication or signup URLs, and do not claim an account is connected until its integration and publication have been verified.
+
+Substack and Medium are separate syndication destinations. Prepare platform-native editions with appropriate canonical links rather than copying the same post everywhere. When a publisher connection is unavailable, prepare the content and queue it for approval.
+
+External publishing, subscriber emails, scheduled posts and paid promotion remain approval-gated. A repository push must not be treated as permission to send or publish externally.
 
 ## Future integrations
-- Substack or email publisher connector when available.
+- Beehiiv as the primary newsletter and email platform, pending account connection.
+- Substack and Medium syndication when their publishing access is available.
 - Canva for visual derivatives.
 - Web publishing through Vercel.
-- Supabase for editorial state and analytics.
-- GitHub as canonical versioned archive.
+- GitHub as the canonical versioned archive.

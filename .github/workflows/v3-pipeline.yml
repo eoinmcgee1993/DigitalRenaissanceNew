@@ -6,10 +6,12 @@ name: V3 Pipeline (Vercel + Buffer dispatch)
 # twice. `npm run deploy:prebuilt` is the manual fallback if the integration is
 # ever unavailable.
 #
-# This workflow gates the deploy (pre-flight), sends queued posts to Buffer and
-# to the Gumroad audience, and keeps the funnel products on Gumroad.
-# The schedule only retries posts a previous run could not send; queue files
-# already in content/dispatch-ledger.json are never sent again.
+# This workflow gates the deploy (pre-flight) and maintains the Gumroad funnel.
+# Outbound Buffer posts and Gumroad audience emails are manual-only. A main
+# push or scheduled health check must never publish externally.
+# To authorize an outbound run, use workflow_dispatch on main and type PUBLISH
+# into the confirmation input. DISPATCH_MODE must also be set to "queue" for
+# live queueing; otherwise the tools remain in draft mode.
 on:
   push:
     branches: [main]
@@ -18,6 +20,12 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+    inputs:
+      publish_approved:
+        description: "Type PUBLISH to authorize outbound Buffer posts and Gumroad audience emails for queued content."
+        required: true
+        default: "DRAFT"
+        type: string
 
 permissions:
   contents: read
@@ -38,7 +46,7 @@ jobs:
   dispatch:
     name: Buffer dispatch
     needs: preflight
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_approved == 'PUBLISH' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Two runs at once could both see a post as unsent and both send it.
     concurrency:
@@ -68,7 +76,7 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_IDS: ${{ vars.BUFFER_CHANNEL_IDS }}
-          # Unset means "draft". Set the repository variable to "queue" to post without approval.
+          # "queue" only takes effect after the manual PUBLISH confirmation above.
           DISPATCH_MODE: ${{ vars.DISPATCH_MODE }}
         run: node scripts/dispatch-buffer.js
       # Gumroad goes through the gumroad CLI, the same tool its MCP connector

@@ -11,8 +11,10 @@ The website at https://digital-renaissance.tech: plain HTML, no build step.
 
 ## Deploying
 
-Vercel serves the site: project `digital-renaissance-site` in the
-`eoins-projects-99ff5888` team, linked to this repository. `vercel.json`
+Vercel serves the production site: project `digital-renaissance-v3-preview` in the
+`eoins-projects-99ff5888` team, linked to this repository. The verified custom domains
+are `digital-renaissance.tech` and `www.digital-renaissance.tech`; the apex redirects
+to `www`. `vercel.json`
 publishes `site/` with no build step and `cleanUrls` on, so `/products` serves
 `products.html`. Every push to `main` deploys to production and every other
 branch gets a preview. Netlify is no longer used; `scripts/v3-preflight.js`
@@ -23,19 +25,26 @@ CLI logged in: `npm run deploy:prebuilt`.
 
 ## V3 pipeline (`.github/workflows/v3-pipeline.yml`)
 
+Beehiiv is the intended primary newsletter and email platform. Its account is not
+assumed to be connected by this repository. Prepare newsletter and web editions,
+but do not send subscriber email or publish externally without explicit approval.
+
 1. **Pre-flight** on every push and pull request: `node scripts/v3-preflight.js`
    checks `vercel.json`, the main pages, every same-site link, and that the
    dispatch files parse.
-2. **Buffer dispatch** on `main` (push, every 6 hours, or by hand):
-   `scripts/dispatch-buffer.js` takes each post in `content/queue/`, appends the
-   CTAs from `content/funnel.json` and sends it to Buffer once per channel,
-   recording it in `content/dispatch-ledger.json`.
+2. **Outbound dispatch** is manual-only. The workflow can run pre-flight on
+   pushes, pull requests and its scheduled health check, but it never sends
+   posts or emails from those events. To authorize an outbound run, use
+   `workflow_dispatch` on `main` and type `PUBLISH` into the confirmation
+   input. The dispatcher takes each post in `content/queue/`, appends the
+   CTAs from `content/funnel.json` and records successful sends in
+   `content/dispatch-ledger.json`.
 
 | Setting | Where | What |
 |---|---|---|
 | `BUFFER_API_KEY` | repository secret | Key from publish.buffer.com/settings/api |
 | `BUFFER_CHANNEL_IDS` | repository variable | Comma-separated Buffer channel ids |
-| `DISPATCH_MODE` | repository variable | `draft` (default: Buffer drafts and Gumroad email drafts to approve) or `queue` (Buffer posts at the next queue slot and the Gumroad email is sent at once) |
+| `DISPATCH_MODE` | repository variable | `draft` (default: prepare drafts) or `queue` (queue Buffer posts and send the Gumroad email). Live queueing still requires the manual `PUBLISH` confirmation in GitHub Actions. |
 | `GUMROAD_ACCESS_TOKEN` | repository secret | Not set yet (as of 1 Dec 2026); the launch gate needs it too. Create one in Gumroad under Settings → Advanced → Applications |
 | `GUMROAD_EMAIL_AUDIENCE` | repository variable | `followers` (default), `customers` or `all` |
 
