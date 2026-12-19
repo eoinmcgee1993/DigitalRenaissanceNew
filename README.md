@@ -11,8 +11,10 @@ The website at https://digital-renaissance.tech: plain HTML, no build step.
 
 ## Deploying
 
-Vercel serves the site: project `digital-renaissance-site` in the
-`eoins-projects-99ff5888` team, linked to this repository. `vercel.json`
+Vercel serves the production site: project `digital-renaissance-v3-preview` in the
+`eoins-projects-99ff5888` team, linked to this repository. The verified custom domains
+are `digital-renaissance.tech` and `www.digital-renaissance.tech`; the apex redirects
+to `www`. `vercel.json`
 publishes `site/` with no build step and `cleanUrls` on, so `/products` serves
 `products.html`. Every push to `main` deploys to production and every other
 branch gets a preview. Netlify is no longer used; `scripts/v3-preflight.js`
@@ -22,6 +24,10 @@ If the Git integration is unavailable, deploy from a checkout with the Vercel
 CLI logged in: `npm run deploy:prebuilt`.
 
 ## V3 pipeline (`.github/workflows/v3-pipeline.yml`)
+
+Beehiiv is the intended primary newsletter and email platform. Its account is not
+assumed to be connected by this repository. Prepare newsletter and web editions,
+but do not send subscriber email or publish externally without explicit approval.
 
 1. **Pre-flight** on every push and pull request: `node scripts/v3-preflight.js`
    checks `vercel.json`, the main pages, every same-site link, and that the
