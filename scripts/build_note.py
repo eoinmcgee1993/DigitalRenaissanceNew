@@ -113,7 +113,7 @@ def page(slug, meta, paras):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{url}pin.jpg">
 <meta name="theme-color" content="#080808">
 <script type="application/ld+json">{ld}</script>
-{FONTS}<style>{CSS}</style></head>
+{FONTS}<style>{CSS}</style><link rel="stylesheet" href="/assets/dr-noir.css"></head>
 <body>
 <nav><a class="logo" href="/">DIGITAL <span>RENAISSANCE</span></a><div class="nav-r"><a href="/blog">Notes</a><a href="/products">Products</a><a class="cta" href="/#audit">Free Audit</a></div></nav>
 <main>
