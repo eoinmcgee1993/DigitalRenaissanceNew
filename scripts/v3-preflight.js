@@ -34,7 +34,7 @@ for (const leftover of ['netlify.toml', 'netlify', '_redirects', 'site/_redirect
 
 // 3. Required pages and same-site links.
 if (outDir && fs.existsSync(outDir)) {
-  for (const page of ['index.html', 'products.html', 'blog.html']) {
+  for (const page of ['index.html', 'products.html', 'blog.html', '404.html']) {
     if (!fs.existsSync(path.join(outDir, page))) fail(`Missing page: site/${page}`);
   }
 
@@ -135,6 +135,13 @@ try {
   JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
 } catch (err) {
   fail(`content/dispatch-ledger.json is missing or invalid: ${err.message}`);
+}
+
+// 5. The feed and sitemap are generated; a hand edit or a missed rebuild leaves them wrong.
+try {
+  for (const f of require('./build-feed').stale()) fail(`${f} is out of date. Run: node scripts/build-feed.js`);
+} catch (err) {
+  fail(`feed and sitemap: ${err.message}`);
 }
 
 if (errors.length) {

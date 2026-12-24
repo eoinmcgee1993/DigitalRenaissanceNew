@@ -43,4 +43,5 @@ For health, biohacking, drugs, psychology, politics, technology, and other sensi
 - Break every note into sections with two or three subheadings. Each goes on its own line starting with "## ", with blank lines around it; scripts/build_note.py renders it as an h2.
 - No subheading before the opening paragraphs: the first one comes after the hook has landed.
 - Subheadings say something specific, in the same voice (never "Introduction" or "Conclusion"), and follow every other rule: no em or en dashes, never the word "AI".
+- Never edit site/feed.xml or site/sitemap.xml by hand. scripts/build_note.py regenerates both; scripts/build-feed.js does it alone.
 - When adding a note to site/blog.html, also add it at the top of the "blogPost" list in that page's Blog JSON-LD, in the same shape as the existing entries.

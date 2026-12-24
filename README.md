@@ -6,8 +6,12 @@ The website at https://digital-renaissance.tech: plain HTML, no build step.
   `blog.html` (`/blog`), plus `notes/` and `money-machine/`.
 - `money-machine/` holds the tests and 3D-model build for the Money Machine
   page in `site/money-machine/`: `npm test` from inside that folder.
-- `supabase/`, `CONTENT_OS.md` and `EDITORIAL_SYSTEM.md` are the content
-  pipeline notes and schema.
+- `CONTENT_OS.md` and `EDITORIAL_SYSTEM.md` are the content pipeline notes.
+- `scripts/build-feed.js` generates `site/feed.xml` and `site/sitemap.xml` from
+  `content/notes/`. Never edit those two by hand.
+- `supabase/` is legacy: the Daily Forge, whose scheduled jobs were paused on
+  24 Dec 2026 because it had never queued a post. The migrations stay as the
+  record of what was applied to a database other projects share.
 
 ## Deploying
 
@@ -25,9 +29,8 @@ CLI logged in: `npm run deploy:prebuilt`.
 
 ## V3 pipeline (`.github/workflows/v3-pipeline.yml`)
 
-Beehiiv is the intended primary newsletter and email platform. Its account is not
-assumed to be connected by this repository. Prepare newsletter and web editions,
-but do not send subscriber email or publish externally without explicit approval.
+Platform roles, including the newsletter, are in `CONTENT_OS.md`. Do not send
+subscriber email or publish externally without explicit approval.
 
 1. **Pre-flight** on every push and pull request: `node scripts/v3-preflight.js`
    checks `vercel.json`, the main pages, every same-site link, and that the
