@@ -1,0 +1,91 @@
+name: Build and publish editorial notes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/notes/*.md"
+      - "scripts/build_editorial.py"
+      - "scripts/build_note.py"
+      - "scripts/build-feed.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dr-editorial-site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build canonical articles and website index
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the canonical repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Identify changed editorial notes
+        id: notes
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            mapfile -t slugs < <(find content/notes -maxdepth 1 -type f -name '*.md' -printf '%f\\n' | sed 's/\\.md$//' | sort)
+          else
+            mapfile -t slugs < <(git diff --name-only "$BEFORE_SHA" "$HEAD_SHA" -- 'content/notes/*.md' | sed -n 's#^content/notes/\\([^/]*\\)\\.md$#\\1#p' | sort -u)
+          fi
+          if [ "${#slugs[@]}" -eq 0 ]; then
+            echo "No editorial note files changed."
+            echo "has_notes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '%s\\n' "${slugs[@]}" > "$RUNNER_TEMP/note-slugs"
+          echo "has_notes=true" >> "$GITHUB_OUTPUT"
+          printf 'Building notes:\\n%s\\n' "${slugs[*]}"
+
+      - name: Render article pages, blog index, RSS and sitemap
+        if: steps.notes.outputs.has_notes == 'true'
+        run: |
+          mapfile -t slugs < "$RUNNER_TEMP/note-slugs"
+          python scripts/build_editorial.py "${slugs[@]}"
+
+      - name: Validate links, feed, sitemap and dispatch safety
+        if: steps.notes.outputs.has_notes == 'true'
+        run: npm run preflight
+
+      - name: Run existing send-once and funnel tests
+        if: steps.notes.outputs.has_notes == 'true'
+        run: npm test
+
+      - name: Check patch whitespace
+        if: steps.notes.outputs.has_notes == 'true'
+        run: git diff --check
+
+      - name: Commit generated website files
+        if: steps.notes.outputs.has_notes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/
+          if git diff --cached --quiet; then
+            echo "Generated website files are already up to date."
+            exit 0
+          fi
+          git commit -m "Publish editorial notes to the DR website"
+          git push origin HEAD:main
