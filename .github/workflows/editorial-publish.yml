@@ -26,6 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -67,7 +68,7 @@ jobs:
           fi
           printf '%s\n' "${slugs[@]}" > "$RUNNER_TEMP/note-slugs"
           echo "has_notes=true" >> "$GITHUB_OUTPUT"
-          printf 'Building notes:\n%s\n' "${slugs[*]}"
+          printf 'Building notes:\n%s\n' "${slugs[@]}"
 
       - name: Render article pages, blog index, RSS and sitemap
         if: steps.notes.outputs.has_notes == 'true'
