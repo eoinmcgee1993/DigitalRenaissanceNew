@@ -1,67 +1,89 @@
 # Digital Renaissance Content OS
 
-## Platform roles
+## System ownership
 
-- **Website:** canonical DR headquarters, permanent article archive, owned URLs, SEO metadata, RSS feed and product pathways.
-- **Substack:** chosen publication and reader-discovery channel. Prepare native editions and newsletter drafts here, then link readers back to the corresponding canonical DR article. The account connection and publication URL are not yet verified.
-- **Gumroad:** commerce and digital product delivery. The connected DR storefront is verified. Link to relevant existing products rather than sending every reader to the general store.
-- **Medium and social channels:** optional distribution surfaces. Adapt each piece to the platform; do not dump identical copy everywhere.
+- **Claude:** editorial operator. Researches, drafts, fact-checks and commits approved canonical articles directly into this repository.
+- **GitHub:** source of truth for article text and version history.
+- **Website:** public home and canonical article archive at https://www.digital-renaissance.tech/.
+- **Beehiiv:** the intended newsletter and subscriber home. It is not yet connected to this repository through a verified publishing integration. Prepare newsletter-ready copy, but do not claim a draft was created, publish an edition, or email subscribers until access and delivery are verified.
+- **Gumroad:** product storefront and digital delivery only. It is not the newsletter provider.
+- **Social channels:** derivative distribution only. Prepare platform-native copy separately; do not publish or schedule from the website build workflow.
 
-The website remains the source of truth for article URLs. Substack is the reader and newsletter channel, not a second version-controlled archive. Do not invent a Substack URL, publication ID, signup link or claim a publisher connection until verified.
+## Canonical article handoff
 
-## Pipeline
+Claude writes one approved article per file:
 
-IDEA → RESEARCH → ARTICLE → QA → APPROVAL → WEBSITE ARCHIVE → SUBSTACK EDITION → DERIVATIVES → DISTRIBUTION → ANALYTICS
+`content/notes/<stable-slug>.md`
 
-## Daily job
+Required front matter:
 
-1. Select the next editorial territory using rotation plus recent-topic avoidance.
-2. Generate a 500–800 word article unless the idea works better as a short hit.
-3. Apply the Digital Renaissance voice rules.
-4. Flag claims needing evidence.
-5. Reject generic self-help, padded arguments and repeated angles.
-6. Store the canonical article and metadata in the repository.
-7. Build the website page, metadata, related links and RSS item.
-8. Prepare a Substack-native edition with a clear link to the canonical website article.
-9. Generate derivatives only after the main article survives editorial QA.
-10. Queue external distribution for human approval.
+```yaml
+---
+title: Article title
+kicker: Editorial territory · Secondary angle
+deck: One or two sentence standfirst.
+description: Search and social description.
+date: YYYY-MM-DD
+hook: The central hook in one sentence.
+---
+```
+
+The Markdown body is the canonical article. Use plain paragraphs, `## ` subheadings and `**bold**` where useful. Avoid duplicate slugs and repeated arguments. Keep factual claims sourced and distinguish evidence from opinion.
+
+When Claude commits a new or updated Markdown note to `main`, the Editorial Publish workflow:
+
+1. Builds the article page at `/notes/<slug>/`.
+2. Adds a missing article card to the Journal without duplicating existing entries.
+3. Updates the Blog structured data, RSS feed and sitemap.
+4. Runs the existing website preflight and send-once tests.
+5. Commits generated website files back to `main`.
+
+Vercel's Git integration deploys the generated site from `main`. Its existing ignore rule skips the source-only commit when no files under `site/` changed, then deploys the generated-output commit. Do not manually deploy the same change a second time.
+
+Do not hand-edit generated article pages, the RSS feed or sitemap. Fix the Markdown source or the builder instead.
+
+## Editorial pipeline
+
+IDEA → RESEARCH → ARTICLE → FACT CHECK → EDITORIAL APPROVAL → COMMIT TO MAIN → WEBSITE BUILD → VERCEL DEPLOY → DERIVATIVES → DISTRIBUTION
+
+## Editorial QA
+
+Reject or rewrite if:
+- The hook is generic or the argument has no actual point.
+- The article pads its word count or sounds like corporate self-help.
+- It repeats a recent article without adding a genuinely new angle.
+- Sensitive or material factual claims lack reliable support.
+- Provocation exists only for shock value.
+- The writing contains em dashes, en dashes or the word "lad".
+- Product links, prices, testimonials, results or audience numbers are invented.
 
 ## Derivatives
 
-For each approved article, prepare:
+After the canonical article is approved, prepare:
 - 3 X posts
 - 1 LinkedIn post
 - 1 Instagram caption
 - 1 quote-card text
 - 1 short-form video script
-- 1 Substack Notes teaser
 - 1 newsletter subject and preview line
+- 1 Beehiiv-ready newsletter edition that links back to the canonical website article
 
-## Editorial QA
+These are prepared assets, not proof of external delivery.
 
-Reject or rewrite if:
-- The hook is generic.
-- The article sounds like corporate self-help.
-- It pads the word count.
-- The argument has no actual point.
-- It repeats a recent article without adding a new angle.
-- Sensitive factual claims are presented without support.
-- Provocation exists only for shock value.
-- It contains em dashes, en dashes or the word "lad".
+## Distribution controls
 
-## Distribution and approval
+The website build workflow only publishes repository content to the website. It does not send subscriber email, publish or schedule social posts, send Gumroad audience email, or spend money.
 
-Prepare platform-native copy and preserve the canonical website URL. Link relevant Gumroad products only where they genuinely fit the article. The public RSS feed is `https://www.digital-renaissance.tech/feed.xml`.
+Buffer and Gumroad dispatch remain separate, manual and approval-gated. Do not treat a successful build or Vercel deployment as proof of newsletter or social delivery.
 
-Substack access is not available through the current connected apps. Draft and queue Substack editions, but do not claim they are published, email subscribers or automate publishing until a supported account connection is verified.
-
-External publishing, subscriber emails, scheduled social posts and paid promotion remain approval-gated. A repository push is not permission to publish externally. The GitHub workflow's manual `PUBLISH` confirmation remains required for Buffer and Gumroad audience dispatch.
+Do not invent a Beehiiv publication URL, publication ID, signup form, API credential or delivery receipt. Keep Beehiiv as the sole intended subscriber home; do not reintroduce Substack or add another email provider.
 
 ## Stack
 
 - Static HTML and assets in `site/`.
-- GitHub repository: `eoinmcgee1993/DigitalRenaissanceNew`.
-- Vercel Git integration deploys `main` to production and non-main branches to previews.
-- Gumroad is the connected product storefront.
-- Substack is the selected publication channel, pending account and URL verification.
-- GitHub is the canonical versioned content archive.
+- Canonical Markdown in `content/notes/`.
+- Builder: `scripts/build_editorial.py`, using `scripts/build_note.py` and `scripts/build-feed.js`.
+- Repository: `eoinmcgee1993/DigitalRenaissanceNew`.
+- Hosting: Vercel Git integration, production from `main`, previews from non-main branches.
+- Storefront: Gumroad.
+- Newsletter home: Beehiiv, pending verified integration.
