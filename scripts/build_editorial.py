@@ -46,7 +46,14 @@ def render_note(slug: str) -> dict[str, str]:
     meta, paragraphs = build_note.parse(str(source))
     output = ROOT / "site" / "notes" / slug
     output.mkdir(parents=True, exist_ok=True)
-    (output / "index.html").write_text(build_note.page(slug, meta, paragraphs), encoding="utf-8")
+    page = build_note.page(slug, meta, paragraphs)
+    # The renderer's social-card images are an optional, separate production step.
+    # Until those assets exist, use the repository's verified site-wide OG image.
+    page = page.replace(
+        f"https://www.digital-renaissance.tech/notes/{slug}/pin.jpg",
+        "https://www.digital-renaissance.tech/og-image.jpg",
+    )
+    (output / "index.html").write_text(page, encoding="utf-8")
     return meta
 
 
@@ -85,7 +92,6 @@ def update_blog(notes: dict[str, dict[str, str]]) -> None:
         insert_at = posts_at + len('<div class="posts">')
         content = content[:insert_at] + "\n" + "".join(missing_cards) + content[insert_at:]
 
-    # Keep the Blog schema aligned with the article links on the page.
     schema_match = re.search(
         r'(<script type="application/ld\+json">)([\s\S]*?)(</script>)', content
     )
