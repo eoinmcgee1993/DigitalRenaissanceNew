@@ -4,6 +4,7 @@ kicker: The Grind · Systems · Leverage
 deck: If the same problem keeps landing on your desk, the problem isn't your memory. It's the absence of a system.
 description: A practical guide to turning repeated work into a simple, documented system using outcomes, steps, assets, triggers and ownership.
 date: 2026-12-19
+status: published
 hook: Stop paying the same attention tax every week.
 ---
 You know the job. It arrives, you sort it out, you move on. A few days later it arrives again. Same question, same fiddling, same twenty minutes spent remembering how you solved it last time.
