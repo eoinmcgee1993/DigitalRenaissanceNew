@@ -42,8 +42,8 @@ def render_note(slug: str) -> dict[str, str]:
         # Keep the existing page's art direction, hero image and bespoke CTAs.
         # Refresh only its canonical article body and editorial metadata.
         current = destination.read_text(encoding="utf-8")
-        new_article = re.search(r"<article\\b[^>]*>[\\s\\S]*?</article>", generated)
-        old_article = re.search(r"<article\\b[^>]*>[\\s\\S]*?</article>", current)
+        new_article = re.search(r"<article\b[^>]*>[\s\S]*?</article>", generated)
+        old_article = re.search(r"<article\b[^>]*>[\s\S]*?</article>", current)
         if not new_article or not old_article:
             raise RuntimeError(f"{destination.relative_to(ROOT)}: cannot safely locate article body")
         current = current[:old_article.start()] + new_article.group(0) + current[old_article.end():]
@@ -64,15 +64,15 @@ def render_note(slug: str) -> dict[str, str]:
             return updated
 
         current = replace_once(r"<title>.*?</title>", f"<title>{title} | The Digital Renaissance</title>", current)
-        current = replace_once(r'(<meta name="description" content=")[^"]*(">)', rf"\\g<1>{description}\\g<2>", current)
-        current = replace_once(r'(<meta property="og:title" content=")[^"]*(">)', rf"\\g<1>{title}\\g<2>", current)
-        current = replace_once(r'(<meta property="og:description" content=")[^"]*(">)', rf"\\g<1>{description}\\g<2>", current)
+        current = replace_once(r'(<meta name="description" content=")[^"]*(">)', rf"\g<1>{description}\g<2>", current)
+        current = replace_once(r'(<meta property="og:title" content=")[^"]*(">)', rf"\g<1>{title}\g<2>", current)
+        current = replace_once(r'(<meta property="og:description" content=")[^"]*(">)', rf"\g<1>{description}\g<2>", current)
         current = replace_once(r'<div class="kicker">.*?</div>', f'<div class="kicker">{kicker}</div>', current)
         current = replace_once(r"<h1>.*?</h1>", f"<h1>{title}</h1>", current)
         current = replace_once(r'<p class="deck">.*?</p>', f'<p class="deck">{deck}</p>', current)
         current = replace_once(r'<div class="meta">.*?</div>', f'<div class="meta">{html.escape(meta_line)}</div>', current)
 
-        schema_match = re.search(r'(<script type="application/ld\\+json">)([\\s\\S]*?)(</script>)', current)
+        schema_match = re.search(r'(<script type="application/ld\+json">)([\s\S]*?)(</script>)', current)
         if schema_match:
             schema = json.loads(schema_match.group(2))
             if isinstance(schema, dict):
@@ -124,7 +124,7 @@ def update_blog(notes: dict[str, dict[str, str]]) -> None:
         content = content[:insert_at] + "\n" + "".join(missing_cards) + content[insert_at:]
 
     schema_match = re.search(
-        r'(<script type="application/ld\\+json">)([\\s\\S]*?)(</script>)', content
+        r'(<script type="application/ld\+json">)([\s\S]*?)(</script>)', content
     )
     if schema_match:
         schema = json.loads(schema_match.group(2))
