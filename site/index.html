@@ -174,7 +174,7 @@ nav {
 
 .h-note {
   font-family: "Space Mono", monospace; font-size: 8px;
-  letter-spacing: 2px; color: #444;
+  letter-spacing: 2px; color: var(--grey);
   margin-bottom: 36px;
   animation: fUp .6s ease .55s both;
 }
@@ -356,6 +356,7 @@ section { padding: 80px; }
 .prod-card.featured { background: linear-gradient(135deg, var(--card), rgba(201,168,76,.04)); border-color: rgba(201,168,76,.18); }
 .prod-card.featured::before { transform: scaleX(1); }
 .prod-bg-n { font-family: "Cormorant Garamond", serif; font-size: 80px; font-weight: 700; color: var(--gold); opacity: .05; position: absolute; top: 8px; right: 12px; line-height: 1; }
+.who-card-n::before, .step-n::before, .prod-bg-n::before { content: attr(data-n); }
 .prod-badge { align-self: flex-start; font-family: "Space Mono", monospace; font-size: 7px; letter-spacing: 2px; text-transform: uppercase; padding: 3px 9px; display: inline-block; margin-bottom: 18px; font-weight: 700; }
 .prod-badge.solid { background: var(--gold); color: var(--black); display:inline-block; }
 .prod-badge.outline { border: 1px solid rgba(201,168,76,.25); color: var(--gold-d); }
@@ -364,7 +365,7 @@ section { padding: 80px; }
 .prod-name { font-family: "Cormorant Garamond", serif; font-size: 20px; font-weight: 600; margin-bottom: 10px; }
 .prod-desc { font-size: 12px; font-weight: 300; line-height: 1.75; color: var(--muted); margin-bottom: 20px; flex: 1; }
 .prod-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 24px; }
-.prod-list li { font-size: 11px; color: rgba(240,240,240,.4); display: flex; gap: 8px; align-items: flex-start; }
+.prod-list li { font-size: 11px; color: rgba(240,240,240,.6); display: flex; gap: 8px; align-items: flex-start; }
 .prod-list li::before { content: "·"; color: var(--gold-d); font-size: 10px; flex-shrink: 0; margin-top: 1px; }
 .prod-link { display: inline-flex; align-items: center; gap: 8px; font-family: "Space Mono", monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,.2); padding-bottom: 3px; transition: all .2s; margin-top: auto; }
 .prod-link:hover { border-color: var(--gold); gap: 12px; }
@@ -381,7 +382,7 @@ section { padding: 80px; }
 .a3-card { background: var(--card); padding: 24px 20px; border: 1px solid rgba(201,168,76,.08); text-align: left; }
 .a3-icon { font-size: 20px; margin-bottom: 10px; }
 .a3-title { font-family: "Cormorant Garamond", serif; font-size: 17px; font-weight: 600; margin-bottom: 7px; }
-.a3-text { font-size: 12px; font-weight: 300; line-height: 1.65; color: rgba(240,240,240,.4); }
+.a3-text { font-size: 12px; font-weight: 300; line-height: 1.65; color: rgba(240,240,240,.6); }
 .audit-form { background: var(--card); border: 1px solid rgba(201,168,76,.12); padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .full { grid-column: 1/-1; }
 .f-group { display: flex; flex-direction: column; gap: 6px; }
@@ -403,7 +404,7 @@ section { padding: 80px; }
 .f-label { font-size: 9px; color: var(--gold); }
 .f-label em { color: var(--grey); font-style: normal; text-transform: none; letter-spacing: 0; font-family: "DM Sans", sans-serif; font-size: 11px; }
 .f-input, .f-select, .f-textarea { font-size: 15px; padding: 14px 16px; border-color: rgba(255,255,255,.1); }
-.f-input::placeholder, .f-textarea::placeholder { color: rgba(240,240,240,.28); }
+.f-input::placeholder, .f-textarea::placeholder { color: rgba(240,240,240,.55); }
 .f-progress { display: flex; align-items: center; gap: 10px; }
 .f-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold-d); background: transparent; transition: background .3s; }
 .f-dot.on { background: var(--gold); border-color: var(--gold); }
@@ -453,7 +454,7 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
 .f-nav { display: flex; gap: 22px; }
 .f-nav a { font-family: "Space Mono", monospace; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey); text-decoration: none; transition: color .2s; }
 .f-nav a:hover { color: var(--gold); }
-.f-copy { font-family: "Space Mono", monospace; font-size: 8px; color: #555; }
+.f-copy { font-family: "Space Mono", monospace; font-size: 8px; color: var(--grey); }
 
 /* PROOF BAR */
 .h-proof {
@@ -512,15 +513,20 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
   nav { padding: 0 24px; }
   .nav-links a:not(.nav-cta) { display: none; }
   .hero { grid-template-columns: 1fr; padding-top: 62px; }
-  .hero-image { height: 50vh; }
-  .hero-content { padding: 40px 24px 60px; }
+  /* Photo, name, headline and both buttons share the first screen. */
+  .hero, .hero-image { min-height: 0; }
+  .hero-image { height: 38vh; height: 38svh; }
+  .hero-image img { object-position: center 14%; }
+  .hero-content { padding: 26px 24px 60px; }
+  .h-eyebrow, .h-name, .h-headline { order: -2; }
+  .h-btns { order: -1; margin-bottom: 28px; }
   section { padding: 60px 24px; }
   .divider { margin: 0 24px; }
   .who-cards, .how-steps, .products-grid, .paths-grid, .audit-3 { grid-template-columns: 1fr; }
   .yn { grid-template-columns: 1fr; }
   .audit-form { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 20px; text-align: center; padding: 36px 24px; }
-  .f-nav { justify-content: center; }
+  .f-nav { justify-content: center; flex-wrap: wrap; }
   .products-head { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
 
@@ -704,7 +710,7 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
     <div class="m-text" style="font-size:clamp(14px,1.5vw,18px);color:rgba(240,240,240,.5);"><p>Too many strategies. Too many opinions. No real system holding anything together.</p><p>That's true for the individual trying to make their first real income… and for the business stuck plateauing, scaling without structure, or burning time on the wrong things.</p></div>
     <div class="m-rule"></div>
     <div class="m-text"><p>The Digital Renaissance exists to change that.</p><p>This is about stripping everything back to <em>what actually works</em>, building systems that create leverage, generate income, and remove guesswork. For individuals and for businesses.</p></div>
-    <div class="m-text" style="font-size:clamp(14px,1.5vw,18px);color:rgba(240,240,240,.45);"><p>No hype. No recycled advice. No pretending. Just clear thinking, structured execution, and results you can build on.</p></div>
+    <div class="m-text" style="font-size:clamp(14px,1.5vw,18px);color:rgba(240,240,240,.55);"><p>No hype. No recycled advice. No pretending. Just clear thinking, structured execution, and results you can build on.</p></div>
     <div class="m-rule"></div>
     <div class="m-close">Because once you understand systems… you stop chasing outcomes, and start creating them.</div>
   </div>
@@ -718,22 +724,22 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
   <div class="who-intro-title">This isn't for everyone.<br><em>And that's the point.</em></div>
   <div class="who-cards">
     <div class="who-card">
-      <div class="who-card-n">01</div>
+      <div class="who-card-n" data-n="01" aria-hidden="true"></div>
       <div class="who-card-title">The individual tired of spinning their wheels</div>
       <div class="who-card-body"><p>You've tried different methods. Watched the videos. Maybe made some progress, but nothing consistent. It feels like you're always one step away.</p><p>You don't need more information. <strong style="color:var(--white)">You need structure.</strong></p></div>
     </div>
     <div class="who-card">
-      <div class="who-card-n">02</div>
+      <div class="who-card-n" data-n="02" aria-hidden="true"></div>
       <div class="who-card-title">The business owner stuck in complexity</div>
       <div class="who-card-body"><p>You're doing a lot, but not everything moves the needle. Too many moving parts. No clear system behind growth. Revenue feels inconsistent. Scaling feels messy.</p><p><strong style="color:var(--white)">It shouldn't be this complicated.</strong></p></div>
     </div>
     <div class="who-card">
-      <div class="who-card-n">03</div>
+      <div class="who-card-n" data-n="03" aria-hidden="true"></div>
       <div class="who-card-title">The ones who know they're capable of more</div>
       <div class="who-card-body"><p>You're not lazy. Not lacking discipline. You've just never been shown how to build things properly, with clarity, leverage, and intent.</p><p><strong style="color:var(--white)">That ends here.</strong></p></div>
     </div>
     <div class="who-card">
-      <div class="who-card-n">04</div>
+      <div class="who-card-n" data-n="04" aria-hidden="true"></div>
       <div class="who-card-title">The practice that's great at the work but invisible online</div>
       <div class="who-card-body"><p>Clinics, firms and service businesses that deliver, but don't show up. Your next client asks their phone for a recommendation before they ever call. If you're not in the answer, you don't exist to them.</p><p><strong style="color:var(--white)">That's fixable.</strong></p></div>
     </div>
@@ -773,25 +779,25 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
   <p class="how-intro">You don't need more information. <strong>You need a system you can actually follow.</strong></p>
   <div class="how-steps">
     <div class="how-step">
-      <div class="step-n">1</div>
+      <div class="step-n" data-n="1" aria-hidden="true"></div>
       <div class="step-label">Step One</div>
       <div class="step-title">Remove the Noise</div>
       <div class="step-body"><p>Most people are overloaded before they even start. Too many strategies, too many opinions.</p><p><em>We strip everything back so you can focus on the few things that actually move the needle.</em></p></div>
     </div>
     <div class="how-step">
-      <div class="step-n">2</div>
+      <div class="step-n" data-n="2" aria-hidden="true"></div>
       <div class="step-label">Step Two</div>
       <div class="step-title">Build the System</div>
       <div class="step-body"><p>Structure your time, income streams, and actions into a system that works. Not random effort. Not guesswork.</p><p><em>A clear framework you can follow and repeat.</em></p></div>
     </div>
     <div class="how-step">
-      <div class="step-n">3</div>
+      <div class="step-n" data-n="3" aria-hidden="true"></div>
       <div class="step-label">Step Three</div>
       <div class="step-title">Automate the Repetition</div>
       <div class="step-body"><p>Anything you do the same way every week gets handed to software: follow ups, bookings, reports, content.</p><p><em>Your time goes to the work only you can do.</em></p></div>
     </div>
     <div class="how-step">
-      <div class="step-n">4</div>
+      <div class="step-n" data-n="4" aria-hidden="true"></div>
       <div class="step-label">Step Four</div>
       <div class="step-title">Create Leverage</div>
       <div class="step-body"><p>Once the system is in place, you scale it. More output, better results, less wasted energy.</p><p><em>You're no longer starting over every day.</em></p></div>
@@ -843,7 +849,7 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
   </div>
   <div class="products-grid">
     <div class="prod-card">
-      <div class="prod-bg-n">01</div>
+      <div class="prod-bg-n" data-n="01" aria-hidden="true"></div>
       <span class="prod-badge outline">Entry Point</span>
       <div class="prod-price"><sup>$</sup>7</div>
       <div class="prod-name">Starter Pack</div>
@@ -852,7 +858,7 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
       <a href="https://digitalrena1ssance.gumroad.com/l/starter-pack" target="_blank" rel="noopener" class="prod-link">Get Started →</a>
     </div>
     <div class="prod-card">
-      <div class="prod-bg-n">02</div>
+      <div class="prod-bg-n" data-n="02" aria-hidden="true"></div>
       <span class="prod-badge outline">Execution</span>
       <div class="prod-price"><sup>$</sup>9</div>
       <div class="prod-name">The Finisher Protocol</div>
@@ -861,7 +867,7 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
       <a href="https://digitalrena1ssance.gumroad.com/l/TheFinisherProtocol" target="_blank" rel="noopener" class="prod-link">Finish What You Start →</a>
     </div>
     <div class="prod-card featured">
-      <div class="prod-bg-n">03</div>
+      <div class="prod-bg-n" data-n="03" aria-hidden="true"></div>
       <span class="prod-badge solid">Most Popular</span>
       <div class="prod-price"><sup>$</sup>17</div>
       <div class="prod-name">Creator Kit</div>
@@ -870,7 +876,7 @@ footer { padding: 48px 80px; border-top: 1px solid rgba(201,168,76,.1); display:
       <a href="https://digitalrena1ssance.gumroad.com/l/CreatorKit" target="_blank" rel="noopener" class="prod-link">Get the Kit →</a>
     </div>
     <div class="prod-card">
-      <div class="prod-bg-n">04</div>
+      <div class="prod-bg-n" data-n="04" aria-hidden="true"></div>
       <span class="prod-badge outline">Complete System</span>
       <div class="prod-price"><sup>$</sup>47</div>
       <div class="prod-name">Empire Kit</div>
