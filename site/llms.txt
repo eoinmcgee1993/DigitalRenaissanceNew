@@ -1,0 +1,23 @@
+# The Digital Renaissance
+
+> Business systems, automation and digital products for independent operators, by Eoin McGee, systems architect.
+
+## Services
+- [Business systems and automation](https://www.digital-renaissance.tech/business-automation): booking, intake and follow up systems for clinics, gyms, real estate operations and service businesses. Priced per engagement.
+- [Free business audit](https://www.digital-renaissance.tech/#audit): a ranked action plan within 48 hours, as a voice note or written breakdown.
+
+## Products
+Prices in US dollars. Instant download from Gumroad.
+- [10-Minute Problem Finder](https://digitalrena1ssance.gumroad.com/l/yorwpz): free
+- [Starter Pack](https://digitalrena1ssance.gumroad.com/l/starter-pack): $7
+- [The Finisher Protocol](https://digitalrena1ssance.gumroad.com/l/TheFinisherProtocol): $9
+- [Creator Kit](https://digitalrena1ssance.gumroad.com/l/CreatorKit): $17
+- [Empire Kit](https://digitalrena1ssance.gumroad.com/l/DigitalRenaissanceEmpireKit): $47
+
+## Free tools
+- [Money Machine](https://www.digital-renaissance.tech/money-machine/): business idea generator
+- [One-Task System Builder](https://www.digital-renaissance.tech/tools/one-task-system-builder/): printable worksheet
+
+## Writing
+- [Field Dispatches](https://www.digital-renaissance.tech/blog): essays by Eoin McGee
+- [RSS feed](https://www.digital-renaissance.tech/feed.xml)
