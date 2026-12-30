@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Small Business Automation Consultant | Eoin McGee</title>
+<meta name="description" content="Booking, intake and follow up systems for clinics, gyms, real estate and service businesses. Start with a free business systems audit, back within 48 hours.">
+<meta property="og:title" content="Business Systems and Automation, The Digital Renaissance">
+<meta property="og:description" content="Booking, intake and follow up systems for clinics, gyms, real estate and service businesses. Start with a free business systems audit, back within 48 hours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.digital-renaissance.tech/business-automation">
+<meta property="og:image" content="https://www.digital-renaissance.tech/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.digital-renaissance.tech/og-image.jpg">
+<link rel="canonical" href="https://www.digital-renaissance.tech/business-automation">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--deep:#0d0d0d;--dark:#141414;--card:#181818;--gold:#C9A84C;--gold-l:#E8C76A;--gold-d:#7A6128;--white:#F0F0F0;--grey:#777;--muted:rgba(237,249,251,.62);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;height:62px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,8,.96);border-bottom:1px solid rgba(201,168,76,.1);}
+.nav-logo{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:700;letter-spacing:5px;color:var(--gold);text-decoration:none;}
+.nav-logo span{color:var(--white);font-weight:300;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-cta{padding:8px 20px!important;background:var(--gold);color:var(--black)!important;font-weight:700!important;}
+.nav-cta:hover{background:var(--gold-l)!important;}
+
+.page-header{padding:120px 80px 60px;border-bottom:1px solid rgba(201,168,76,.1);}
+.page-eyebrow{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.page-eyebrow::before{content:"";width:24px;height:1px;background:var(--gold);display:block;}
+.page-title{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,5vw,72px);font-weight:700;line-height:.95;letter-spacing:-2px;margin-bottom:16px;animation:fadeUp .6s ease both;}
+.page-title em{font-style:italic;color:var(--gold-l);}
+.page-sub{font-size:15px;font-weight:300;line-height:1.85;color:var(--muted);max-width:560px;}
+.page-sub strong{color:var(--white);font-weight:500;}
+
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.2),transparent);margin:0 80px;}
+
+section{padding:80px;}
+
+/* TIER HERO */
+.tier-hero{padding:60px 80px;text-align:center;background:var(--deep);}
+.tier-label{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.tier-title{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,40px);font-weight:700;margin-bottom:8px;}
+.tier-desc{font-size:14px;font-weight:300;color:var(--muted);max-width:500px;margin:0 auto;}
+
+/* PRODUCT GRID */
+.products-section{background:var(--black);}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:2px;}
+.prod{background:var(--card);padding:40px 32px;border:1px solid rgba(201,168,76,.06);position:relative;overflow:hidden;transition:all .3s;display:flex;flex-direction:column;}
+.prod::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.prod:hover::before{transform:scaleX(1);}
+.prod:hover{background:rgba(201,168,76,.025);border-color:rgba(201,168,76,.14);}
+.prod.featured{background:linear-gradient(135deg,var(--card),rgba(201,168,76,.05));border-color:rgba(201,168,76,.2);}
+.prod.featured::before{transform:scaleX(1);}
+.prod-n{font-family:"Cormorant Garamond",serif;font-size:80px;font-weight:700;color:var(--gold);opacity:.05;position:absolute;top:8px;right:12px;line-height:1;}
+.prod-badge{align-self:flex-start;font-family:"Space Mono",monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;display:inline-block;margin-bottom:18px;font-weight:700;}
+.prod-badge.solid{background:var(--gold);color:var(--black);}
+.prod-badge.outline{border:1px solid rgba(201,168,76,.25);color:var(--gold-d);}
+.prod-price{font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px;}
+.prod-price sup{font-size:22px;vertical-align:super;}
+.prod-name{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;margin-bottom:12px;}
+.prod-tagline{font-size:14px;font-weight:500;color:var(--white);margin-bottom:10px;}
+.prod-desc{font-size:13px;font-weight:300;line-height:1.75;color:var(--muted);margin-bottom:20px;flex:1;}
+.prod-feats{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:28px;}
+.prod-feats li{font-size:12px;color:rgba(240,240,240,.6);display:flex;gap:8px;align-items:flex-start;}
+.prod-feats li::before{content:"·";color:var(--gold-d);font-size:10px;flex-shrink:0;margin-top:1px;}
+.prod-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:"Space Mono",monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--black);text-decoration:none;background:var(--gold);padding:13px 24px;font-weight:700;transition:background .2s;margin-top:auto;}
+.prod-cta:hover{background:var(--gold-l);}
+.prod-cta.ghost{background:transparent;color:var(--gold);border:1px solid rgba(201,168,76,.3);}
+.prod-cta.ghost:hover{border-color:var(--gold);background:rgba(201,168,76,.05);}
+
+/* BUNDLES */
+.bundle-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;}
+.bundle{background:var(--card);padding:36px 32px;border:1px solid rgba(201,168,76,.06);transition:all .3s;display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.bundle:hover{border-color:rgba(201,168,76,.15);}
+.bundle-left{}
+.bundle-tag{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px;}
+.bundle-name{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;margin-bottom:8px;}
+.bundle-desc{font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;max-width:400px;}
+.bundle-right{text-align:right;flex-shrink:0;}
+.bundle-price{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:12px;}
+
+/* CONSULTING */
+.consulting{background:var(--deep);}
+.consult-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px;}
+.consult-card{background:var(--card);padding:40px 32px;border:1px solid rgba(201,168,76,.06);transition:all .3s;}
+.consult-card:hover{border-color:rgba(201,168,76,.15);}
+.consult-icon{font-size:28px;margin-bottom:16px;opacity:.6;}
+.consult-name{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;margin-bottom:12px;}
+.consult-desc{font-size:13px;font-weight:300;line-height:1.8;color:var(--muted);margin-bottom:24px;}
+.consult-price{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:2px;color:var(--gold-d);margin-bottom:20px;}
+
+.s-eyebrow{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.s-eyebrow::before{content:"";width:24px;height:1px;background:var(--gold);display:block;}
+.s-title{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,3.5vw,52px);font-weight:700;line-height:1.05;letter-spacing:-1px;margin-bottom:20px;}
+.s-title em{font-style:italic;color:var(--gold-l);}
+.s-body{font-size:14px;font-weight:300;line-height:1.85;color:var(--muted);}
+.s-body strong{color:var(--white);font-weight:500;}
+
+footer{padding:48px 80px;border-top:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:space-between;}
+.f-logo{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:700;letter-spacing:5px;color:var(--gold);}
+.f-logo span{color:var(--white);font-weight:300;}
+.f-tagline{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:2px;color:var(--grey);margin-top:6px;}
+.f-nav{display:flex;gap:22px;}
+.f-nav a{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .2s;}
+.f-nav a:hover{color:var(--gold);}
+.f-copy{font-family:"Space Mono",monospace;font-size:8px;color:var(--grey);}
+
+@media(max-width:960px){
+  nav{padding:0 24px;}
+  .nav-links a:not(.nav-cta){display:none;}
+  .page-header{padding:100px 24px 40px;}
+  section{padding:60px 24px;}
+  .divider{margin:0 24px;}
+  .products-grid,.bundle-row,.consult-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:20px;text-align:center;padding:36px 24px;}
+  .f-nav{justify-content:center;flex-wrap:wrap;}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+.prod-n::before{content:attr(data-n)}
+</style>
+<link rel="stylesheet" href="/assets/dr-noir.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Business systems and automation consulting", "serviceType": "Small business automation consulting", "url": "https://www.digital-renaissance.tech/business-automation", "description": "Booking, intake and follow up systems for clinics, gyms, real estate and service businesses. Start with a free business systems audit, back within 48 hours.", "provider": {"@type": "Person", "@id": "https://www.digital-renaissance.tech/#person", "name": "Eoin McGee"}, "audience": {"@type": "Audience", "audienceType": "Clinics, gyms, real estate operations and service businesses"}, "offers": {"@type": "Offer", "name": "Free systems audit", "price": "0", "priceCurrency": "USD", "url": "https://www.digital-renaissance.tech/#audit"}}</script>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">DIGITAL <span>RENAISSANCE</span></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/products">Products</a>
+    <a href="/blog">Dispatches</a>
+    <a href="/business-automation" class="active">Services</a>
+    <a href="/#audit" class="nav-cta">Free Audit</a>
+  </div>
+</nav>
+<main id="main">
+
+<div class="page-header">
+  <div class="page-eyebrow">Services</div>
+  <h1 class="page-title">Small business<br><em>automation and systems</em></h1>
+  <p class="page-sub">I'm Eoin McGee, a systems architect. I build booking, intake and follow up systems <strong>for clinics, gyms, real estate operations and service businesses</strong>, so repeat work gets done without adding headcount.</p>
+  <a href="/#audit" class="prod-cta" style="margin-top:28px;">Claim free audit →</a>
+</div>
+
+<div class="divider"></div>
+
+<section class="consulting">
+  <div class="s-eyebrow">What I build</div>
+  <h2 class="s-title">Hand the repeat work <em>to software</em></h2>
+  <div class="consult-grid">
+    <div class="consult-card">
+      <h3 class="consult-name">Booking and intake</h3>
+      <div class="consult-desc">New clients book and give you their details in one place, without the back and forth.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">Follow up</h3>
+      <div class="consult-desc">Enquiries and past clients hear back on a set schedule, not only when someone remembers.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">Reports and content</h3>
+      <div class="consult-desc">Anything you do the same way every week gets handed to software: follow ups, bookings, reports, content.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">Digital infrastructure</h3>
+      <div class="consult-desc">The website, forms and tools behind it all, connected so they work as one system.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="products-section">
+  <div class="s-eyebrow">How it works</div>
+  <h2 class="s-title">Audit first. <em>Then build.</em></h2>
+  <div class="consult-grid">
+    <div class="consult-card">
+      <h3 class="consult-name">1. Free audit</h3>
+      <div class="consult-desc">You tell me about the business. I review it and your online presence, and find where time, money or visibility is leaking.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">2. Ranked action plan</h3>
+      <div class="consult-desc">Within 48 hours you get a short list of what to fix first, as a voice note or written breakdown. It is yours to use, whoever does the work.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">3. Scope</h3>
+      <div class="consult-desc">If you want it built, we agree what is included and what it costs before any work starts.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">4. Build and deploy</h3>
+      <div class="consult-desc">I build the system and put it live, done with you or done for you.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="consulting">
+  <div class="s-eyebrow">Common questions</div>
+  <h2 class="s-title">Before you <em>ask</em></h2>
+  <div class="consult-grid">
+    <div class="consult-card">
+      <h3 class="consult-name">What does it cost?</h3>
+      <div class="consult-desc">The audit is free. Build work is priced per engagement, once we both know what is needed.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">Who is it for?</h3>
+      <div class="consult-desc">Owners of clinics, gyms, real estate operations and service businesses who have clients but too many moving parts.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">Who is it not for?</h3>
+      <div class="consult-desc">Anyone looking for shortcuts or overnight results. This is about systems that last.</div>
+    </div>
+    <div class="consult-card">
+      <h3 class="consult-name">Have you built something I can see?</h3>
+      <div class="consult-desc">Yes. I designed and built <a href="https://learnwithlexis.com" target="_blank" rel="noopener" style="color:var(--white);">LEXIS</a>, a speaking tutor, solo.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA STRIP -->
+<section style="background:var(--black);text-align:center;padding:80px;">
+  <div style="font-family:Space Mono,monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Start here</div>
+  <h2 style="font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.5vw,48px);font-weight:700;margin-bottom:16px;">Get the free audit first.<br><em style="color:var(--gold-l);">Then decide.</em></h2>
+  <p style="font-size:14px;font-weight:300;color:var(--muted);max-width:460px;margin:0 auto 32px;line-height:1.8;">Tell me about the business and I will send back a ranked list of fixes within 48 hours. No pitch.</p>
+  <a href="/#audit" style="display:inline-flex;align-items:center;gap:8px;font-family:Space Mono,monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;padding:16px 36px;background:var(--gold);color:var(--black);font-weight:700;">→ Claim Free Audit</a>
+</section>
+
+</main>
+<footer>
+  <div>
+    <div class="f-logo">DIGITAL <span>RENAISSANCE</span></div>
+    <div class="f-tagline">Build systems. Cut noise. Make money.</div>
+  </div>
+  <div class="f-nav">
+    <a href="/">Home</a>
+    <a href="/products">Products</a>
+    <a href="/blog">Dispatches</a>
+    <a href="/business-automation">Services</a>
+    <a href="/money-machine/">Money Machine</a>
+    <a href="/#audit">Free Audit</a>
+    <a href="https://digitalrena1ssance.gumroad.com" target="_blank" rel="noopener">Store</a>
+  </div>
+  <div class="f-copy">© 2026 The Digital Renaissance</div>
+</footer>
+
+</body>
+</html>

@@ -48,6 +48,9 @@ def render_note(slug: str) -> dict[str, str]:
             raise RuntimeError(f"{destination.relative_to(ROOT)}: cannot safely locate article body")
         current = current[:old_article.start()] + new_article.group(0) + current[old_article.end():]
 
+        current = re.sub(r'\n<section class="next related">[\s\S]*?</section>', "", current)
+        current = current.replace("</article>", "</article>\n" + build_note.related(slug), 1)
+
         title = html.escape(meta["title"], quote=True)
         description = html.escape(meta["description"], quote=True)
         deck = html.escape(meta["deck"])

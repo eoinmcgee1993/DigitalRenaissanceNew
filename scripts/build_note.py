@@ -86,6 +86,19 @@ def inline(text):
     return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
 
 
+def related(slug, count=3):
+    """Links to the notes published just before this one, wrapping to the newest."""
+    folder = os.path.join(ROOT, 'content', 'notes')
+    notes = {f[:-3]: parse(os.path.join(folder, f))[0] for f in os.listdir(folder) if f.endswith('.md')}
+    order = sorted(notes, key=lambda s: (notes[s]['date'], s), reverse=True)
+    at = order.index(slug)
+    picks = (order[at + 1:] + order[:at])[:count]
+    links = ''.join(
+        f'<a class="prod" href="/notes/{s}/"><b>{html.escape(notes[s]["title"])}</b>'
+        f'<span>{html.escape(notes[s]["description"])}</span></a>' for s in picks)
+    return f'<section class="next related"><h3>Keep reading</h3><div class="grid">{links}</div></section>'
+
+
 def page(slug, meta, paras):
     url = f'{SITE}/notes/{slug}/'
     e = lambda s: html.escape(s, quote=True)
@@ -124,6 +137,7 @@ def page(slug, meta, paras):
 <p class="deck">{e(meta['deck'])}</p>
 <div class="meta">Eoin McGee · {nice} · {max(1, round(words / 230))} min read</div>
 <article>{body}</article>
+{related(slug)}
 <section class="capture" id="free">
 <h3>Get the free 10 Minute Problem Finder</h3>
 <p>One page that turns a frustration you keep hitting into a product idea you can test this week. Free, sent straight to your inbox.</p>

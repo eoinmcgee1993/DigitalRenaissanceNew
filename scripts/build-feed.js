@@ -13,7 +13,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const SITE = 'https://www.digital-renaissance.tech';
-const PAGES = ['/', '/products', '/blog', '/money-machine/', '/tools/one-task-system-builder/'];
+const PAGES = ['/', '/products', '/business-automation', '/blog', '/money-machine/', '/tools/one-task-system-builder/'];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
